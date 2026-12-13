@@ -342,10 +342,18 @@
   // ---------- Spawning ----------
   function difficulty() {
     const d = S.wordsDone;
+    if (gameMode === 'sprint') {
+      // Gentler pacing: floatier orbs, calmer waves, fewer decoys.
+      return {
+        decoys: Math.min(1 + Math.floor(d / 4), 3),
+        interval: lerp(1.9, 1.15, clamp(d / 18, 0, 1)),
+        gravity: 0.75,
+      };
+    }
     return {
       decoys: Math.min(1 + Math.floor(d / 3), 4),
       interval: lerp(1.6, 0.9, clamp(d / 16, 0, 1)),
-      gravity: gameMode === 'survival' ? 1 + Math.min(d, 24) * 0.014 : 1,
+      gravity: 1 + Math.min(d, 24) * 0.014,
     };
   }
 
