@@ -50,7 +50,7 @@ def load_words():
 def open_synth(core):
     from voicevox_core.blocking import Onnxruntime, OpenJtalk, Synthesizer, VoiceModelFile
 
-    ort_lib = glob.glob(os.path.join(core, "onnxruntime", "lib", "libvoicevox_onnxruntime.so*"))
+    ort_lib = glob.glob(os.path.join(core, "onnxruntime", "**", "libvoicevox_onnxruntime.so.*"), recursive=True)
     ort = Onnxruntime.load_once(filename=sorted(ort_lib)[-1]) if ort_lib else Onnxruntime.load_once()
     dic = glob.glob(os.path.join(core, "dict", "open_jtalk_dic_utf_8-*"))[0]
     synth = Synthesizer(ort, OpenJtalk(dic))
