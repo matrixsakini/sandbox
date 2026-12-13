@@ -15,11 +15,19 @@ window.Voice = (() => {
   const ttsSupported = 'speechSynthesis' in window && typeof window.SpeechSynthesisUtterance === 'function';
   let voices = [];
   let jaVoice;
+  const PREFERRED = [/Nanami.*Natural/i, /Natural.*Nanami/i, /Mayu|Aoi|Shiori/i, /Google 日本語/, /Kyoko/i, /O-?Ren/i, /Nanami/i, /Haruka/i, /Ayumi/i, /female/i];
 
   function refresh() {
     if (!ttsSupported) return;
     try { voices = window.speechSynthesis.getVoices() || []; } catch (e) { voices = []; }
-    jaVoice = voices.find((v) => /^ja[-_]?/i.test(v.lang || '')) || null;
+    const ja = voices.filter((v) => /^ja[-_]?/i.test(v.lang || ''));
+    // Prefer natural/neural female voices when the device has them.
+    const rank = (v) => {
+      const n = v.name || '';
+      const i = PREFERRED.findIndex((re) => re.test(n));
+      return i === -1 ? PREFERRED.length : i;
+    };
+    jaVoice = ja.sort((a, b) => rank(a) - rank(b))[0] || null;
   }
   if (ttsSupported) {
     refresh();

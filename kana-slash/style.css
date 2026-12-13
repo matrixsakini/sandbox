@@ -635,3 +635,31 @@ button:hover {
   #stats { gap: 20px; }
   .mode-card { min-width: 140px; }
 }
+
+/* Romaji learner aid: appears a few seconds into a word, or after a mistake */
+.slot .ro-hint {
+  font-family: Georgia, serif;
+  font-size: 15px;
+  font-weight: normal;
+  font-style: italic;
+  color: #ffc65c;
+  text-shadow: 0 0 8px rgba(255, 198, 92, 0.6);
+  animation: ro-in 0.4s ease-out;
+}
+
+@keyframes ro-in {
+  from { opacity: 0; transform: translateY(4px); }
+  to   { opacity: 1; transform: none; }
+}
+
+#word-meaning.romaji-hint {
+  font-size: 20px;
+  letter-spacing: 3px;
+  color: #ffc65c;
+}
+
+@media (max-width: 520px) {
+  .slot .ro-hint { font-size: 12px; }
+}
+
+.credit { margin-top: 16px; font-size: 11px; letter-spacing: 1px; opacity: 0.4; font-family: var(--jp), serif; }
