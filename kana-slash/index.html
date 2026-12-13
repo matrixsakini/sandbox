@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>Kana Slash — Katakana Practice</title>
+  <title>Kanji Slash — Kanji &amp; Kana Practice</title>
   <link rel="stylesheet" href="style.css">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏮</text></svg>">
 </head>
@@ -30,10 +30,18 @@
   <div id="menu" class="overlay">
     <div class="panel">
       <div class="crown">🏮 ✦ 🏮</div>
-      <h1>Kana Slash</h1>
-      <div class="jp-title">カナ・スラッシュ</div>
+      <h1>Kanji Slash</h1>
+      <div class="jp-title">漢字・スラッシュ</div>
       <p class="tagline" data-i18n="tagline">Listen. Then slice the sound.</p>
-      <p class="instructions" data-i18n="instructions"></p>
+      <div class="script-switch">
+        <button data-script="kanji"><span class="script-jp">漢字</span><span data-i18n="scriptKanji">Kanji</span></button>
+        <button data-script="kana"><span class="script-jp">カナ</span><span data-i18n="scriptKana">Kana</span></button>
+      </div>
+      <div class="level-switch">
+        <label><input type="checkbox" data-level="5"><span>N5</span></label>
+        <label><input type="checkbox" data-level="4"><span>N4</span></label>
+      </div>
+      <p class="instructions" id="instructions"></p>
       <div class="mode-switch">
         <button class="mode-card" data-mode="sprint">
           <span class="mode-name" data-i18n="modeSprintName">Sprint</span>
@@ -64,6 +72,11 @@
         <div class="stat"><span class="stat-num" id="stat-words">0</span><span class="stat-label" data-i18n="statWords">words</span></div>
         <div class="stat"><span class="stat-num" id="stat-combo">0</span><span class="stat-label" data-i18n="statCombo">best combo</span></div>
         <div class="stat"><span class="stat-num" id="stat-accuracy">0%</span><span class="stat-label" data-i18n="statAccuracy">accuracy</span></div>
+      </div>
+
+      <div id="mixups" class="hidden">
+        <h3 data-i18n="mixupsTitle">Mix-ups to review</h3>
+        <div id="mixups-list"></div>
       </div>
 
       <div id="learned">
@@ -101,6 +114,8 @@
   <script src="leaderboard.js"></script>
   <script src="kana.js"></script>
   <script src="words.js"></script>
+  <script src="kanji.js"></script>
+  <script src="kanji-words.js"></script>
   <script src="speech.js"></script>
   <script src="game.js"></script>
 </body>

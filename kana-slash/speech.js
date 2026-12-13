@@ -1,5 +1,5 @@
 /*
- * Kana Slash voice — say a word in Japanese.
+ * Kanji Slash voice — say a word in Japanese.
  *
  * Primary path: pre-recorded clips in `audio/{id}.mp3` (generated offline by
  * tools/generate_audio.py, listed in audio/manifest.json), so the word sounds
@@ -78,9 +78,11 @@ window.Voice = (() => {
     clip(id);
   }
 
-  // Say word {id, kana}. Returns false only when we know nothing will play.
+  // Say word {id, say}: `say` is the kana the TTS fallback reads (the reading,
+  // for kanji words). Returns false only when we know nothing will play.
   function say(word) {
     if (!word) return false;
+    const text = word.say || word.kana;
     const hasClip = manifest === null || manifest.has(word.id);
     if (hasClip && typeof Audio === 'function') {
       const a = clip(word.id);
@@ -88,12 +90,12 @@ window.Voice = (() => {
         if (playing && playing !== a) { playing.pause(); playing.currentTime = 0; }
         a.currentTime = 0;
         const p = a.play();
-        if (p && p.catch) p.catch(() => speak(word.kana));
+        if (p && p.catch) p.catch(() => speak(text));
         playing = a;
         return true;
       } catch (e) { /* fall through to TTS */ }
     }
-    return speak(word.kana);
+    return speak(text);
   }
 
   return { say, preload };

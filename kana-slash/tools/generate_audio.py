@@ -1,6 +1,13 @@
 #!/usr/bin/env python3
 """
-Generate the pronunciation clips Kana Slash ships in `audio/`.
+Generate the pronunciation clips Kanji Slash ships in `audio/`: one per kana
+word (words.js, `audio/{id}.mp3`) and one per kanji word (kanji-words.js,
+`audio/k-{id}.mp3`).
+
+Kanji words are rendered from their kanji (for natural accent) and the result
+is checked against the reading in kanji-words.js; if VOICEVOX read the word
+differently, it is rendered from the reading instead, so a clip always says
+exactly the one reading the game expects.
 
 Engine: VOICEVOX CORE (free neural Japanese TTS, runs offline on CPU), with a
 natural female voice — 冥鳴ひまり (Meimei Himari), "ノーマル" style. Each word is
@@ -31,6 +38,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)                 # kana-slash/
 AUDIO = os.path.join(ROOT, "audio")
 WORDS = os.path.join(ROOT, "words.js")
+KANJI_WORDS = os.path.join(ROOT, "kanji-words.js")
 
 SPEAKER = "冥鳴ひまり"
 STYLE = "ノーマル"
@@ -38,13 +46,57 @@ SPEED = 0.9  # a touch slow, for listening practice
 
 
 def load_words():
-    """Read the vocabulary from words.js (single source of truth) via node."""
+    """Read both vocabularies (single sources of truth) via node.
+
+    Returns [{id, text, reading}]: `text` is what VOICEVOX is given first and
+    `reading` the kana the clip must say (same as text for katakana words).
+    """
     js = (
-        "global.window={};require(%r);"
-        "console.log(JSON.stringify(global.window.KanaWords.map(w=>({id:w.id,kana:w.kana}))));"
-        % WORDS
+        "global.window={};require(%r);require(%r);"
+        "const kana=window.KanaWords.map(w=>({id:w.id,text:w.kana,reading:w.kana}));"
+        "const kanji=window.KanjiWords.map(w=>({id:'k-'+w.id,"
+        "text:w.w.replace(/\\[[^\\]]*\\]/g,''),"
+        "reading:w.w.replace(/(.)\\[([^\\]]+)\\]/gu,'$2')}));"
+        "console.log(JSON.stringify(kana.concat(kanji)));"
+        % (WORDS, KANJI_WORDS)
     )
     return json.loads(subprocess.check_output(["node", "-e", js], text=True))
+
+
+# Vowel of each katakana mora, for comparing readings (long vowels: ー, エイ, オウ).
+_ROWS = {
+    "a": "アカサタナハマヤラワガザダバパァャ", "i": "イキシチニヒミリギジヂビピィ",
+    "u": "ウクスツヌフムユルグズヅブプゥュ", "e": "エケセテネヘメレゲゼデベペェ",
+    "o": "オコソトノホモヨロヲゴゾドボポォョ",
+}
+_VOWEL = {c: v for v, cs in _ROWS.items() for c in cs}
+_PLAIN = {"a": "ア", "i": "イ", "u": "ウ", "e": "エ", "o": "オ"}
+
+
+def _norm(kana):
+    """Katakana, no accent marks, long vowels spelled out the same way."""
+    s = "".join(chr(ord(c) + 0x60) if "ぁ" <= c <= "ゖ" else c for c in kana)
+    s = "".join(c for c in s if "ァ" <= c <= "ヺ" or c == "ー")
+    out = []
+    for c in s:
+        prev = _VOWEL.get(out[-1]) if out else None
+        if c == "ー" and prev:
+            c = _PLAIN[prev]
+        if (prev == "e" and c == "イ") or (prev == "o" and c == "ウ"):
+            c = _PLAIN[prev]  # せい ≈ せえ, こう ≈ こお
+        out.append(c)
+    return "".join(out)
+
+
+def make_query(synth, w, style_id):
+    """AudioQuery for the word, guaranteed to carry its expected reading."""
+    q = synth.create_audio_query(w["text"], style_id)
+    if w["text"] != w["reading"]:
+        heard = "".join(m.text for ph in q.accent_phrases for m in ph.moras)
+        if _norm(heard) != _norm(w["reading"]):
+            print("  ! %s: VOICEVOX read %s, want %s — using the reading" % (w["id"], heard, w["reading"]))
+            q = synth.create_audio_query(w["reading"], style_id)
+    return q
 
 
 def open_synth(core):
@@ -95,13 +147,13 @@ def main():
     with tempfile.TemporaryDirectory() as tmp:
         wav = os.path.join(tmp, "w.wav")
         for w in load_words():
-            q = synth.create_audio_query(w["kana"], style_id)
+            q = make_query(synth, w, style_id)
             q.speed_scale = SPEED
             with open(wav, "wb") as f:
                 f.write(synth.synthesis(q, style_id))
             encode(wav, os.path.join(AUDIO, w["id"] + ".mp3"))
             ids.append(w["id"])
-            print("  %s.mp3  <-  %s" % (w["id"], w["kana"]))
+            print("  %s.mp3  <-  %s" % (w["id"], w["text"]))
     with open(os.path.join(AUDIO, "manifest.json"), "w") as f:
         json.dump(ids, f, indent=0)
         f.write("\n")

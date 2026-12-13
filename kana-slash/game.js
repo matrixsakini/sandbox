@@ -1,7 +1,7 @@
 /*
- * Kana Slash — a katakana listening + slashing game.
- * Hear a word, then slice its kana orbs in order while look-alike decoys fly.
- * Unbroken combos light the lanterns along the bottom of the screen.
+ * Kanji Slash — a kanji (N5/N4) and katakana listening + slashing game.
+ * Hear a word, then slice its kanji (or kana) orbs in order while look-alike
+ * decoys fly. Unbroken combos light the lanterns along the bottom of the screen.
  */
 (() => {
   'use strict';
@@ -33,7 +33,8 @@
     rankTitle: $('rank-title'), rankFlavor: $('rank-flavor'),
     statScore: $('stat-score'), statWords: $('stat-words'),
     statCombo: $('stat-combo'), statAccuracy: $('stat-accuracy'),
-    learnedList: $('learned-list'),
+    learnedList: $('learned-list'), mixups: $('mixups'), mixupsList: $('mixups-list'),
+    instructions: $('instructions'), levelSwitch: document.querySelector('.level-switch'),
     startBtn: $('start-btn'), retryBtn: $('retry-btn'), menuBtn: $('menu-btn'),
     muteBtn: $('mute-btn'),
     leaderboardBody: $('leaderboard-body'),
@@ -62,10 +63,20 @@
     return { d: Math.hypot(px - (ax + t * dx), py - (ay + t * dy)), t };
   }
 
-  function label(tok) {
+  // What a token sounds like (kana: romaji; kanji: its reading in this word).
+  function label(tok, i = -1) {
+    if (script === 'kanji') {
+      const part = i >= 0 ? S.layout.filter((p) => p.need)[i] : null;
+      return part ? part.reading : Kanji.meaning(tok, I18N.lang);
+    }
     if (tok === 'ッ') return I18N.t('tokSokuon');
     if (tok === 'ー') return I18N.t('tokLong');
     return Kana.romaji(tok);
+  }
+
+  // What a token is, for a wrong cut: kanji show their meaning, kana their sound.
+  function gist(tok) {
+    return script === 'kanji' ? Kanji.meaning(tok, I18N.lang) : label(tok);
   }
 
   // ---------- Canvas / scenery ----------
@@ -210,16 +221,98 @@
   });
   setGameMode(gameMode);
 
-  // ---------- Words (shuffle bag per difficulty tier) ----------
-  const TIERS = [[], [], [], []]; // ≤2, 3, 4, 5+ tokens
-  for (const w of window.KanaWords) {
-    const n = Kana.tokenize(w.kana).length;
-    TIERS[n <= 2 ? 0 : n === 3 ? 1 : n === 4 ? 2 : 3].push(w);
+  // ---------- Script (kanji / kana) and JLPT levels ----------
+  const SCRIPT_KEY = 'kanaslash-script';
+  const LEVELS_KEY = 'kanaslash-levels';
+  let script = 'kanji';
+  let levels = [5, 4];
+  try {
+    const sv = localStorage.getItem(SCRIPT_KEY);
+    if (sv === 'kanji' || sv === 'kana') script = sv;
+    const lv = (localStorage.getItem(LEVELS_KEY) || '').split(',').map(Number).filter((n) => n === 4 || n === 5);
+    if (lv.length) levels = lv;
+  } catch (e) { /* storage unavailable */ }
+
+  function renderInstructions() {
+    ui.instructions.innerHTML = I18N.tm('instructions', script);
   }
+
+  function setScript(next) {
+    script = next;
+    try { localStorage.setItem(SCRIPT_KEY, next); } catch (e) { /* storage unavailable */ }
+    document.querySelectorAll('[data-script]').forEach((btn) => {
+      btn.classList.toggle('active', btn.getAttribute('data-script') === script);
+    });
+    ui.levelSwitch.classList.toggle('hidden', script !== 'kanji');
+    renderInstructions();
+  }
+  document.querySelectorAll('[data-script]').forEach((btn) => {
+    btn.addEventListener('click', () => setScript(btn.getAttribute('data-script')));
+  });
+
+  const levelBoxes = [...document.querySelectorAll('[data-level]')];
+  function syncLevels() {
+    levelBoxes.forEach((b) => { b.checked = levels.includes(Number(b.getAttribute('data-level'))); });
+  }
+  levelBoxes.forEach((b) => {
+    b.addEventListener('change', () => {
+      const next = levelBoxes.filter((x) => x.checked).map((x) => Number(x.getAttribute('data-level')));
+      if (!next.length) { b.checked = true; return; } // at least one level stays on
+      levels = next;
+      try { localStorage.setItem(LEVELS_KEY, levels.join(',')); } catch (e) { /* storage unavailable */ }
+    });
+  });
+  syncLevels();
+  setScript(script);
+  I18N.onChange(renderInstructions);
+
+  // ---------- Words (shuffle bag per difficulty tier) ----------
+  // Every word becomes { id, script, text, parts: [{ ch, need, reading }], say,
+  // hint (shown as a learner aid), en, tr, level }. `need` parts are orbs.
+  const KANA_WORDS = window.KanaWords.map((w) => ({
+    id: w.id, script: 'kana', text: w.kana, say: w.kana, hint: w.romaji, en: w.en, tr: w.tr, level: 0,
+    parts: Kana.tokenize(w.kana).map((t) => ({ ch: t, need: true, reading: Kana.romaji(t) })),
+  }));
+  const KANJI_WORDS = window.KanjiWords.map((w) => {
+    const parts = Kanji.parse(w.w).map((p) => ({ ch: p.ch, need: p.kanji, reading: p.reading }));
+    const reading = parts.map((p) => p.reading).join('');
+    const level = Math.min(...parts.filter((p) => p.need).map((p) => Kanji.level(p.ch)));
+    return {
+      id: 'k-' + w.id, script: 'kanji', text: parts.map((p) => p.ch).join(''), say: reading,
+      hint: reading, en: w.en, tr: w.tr, level, parts,
+    };
+  });
+
+  let TIERS = [[], [], [], []];
   let bags = [[], [], [], []];
   let lastWordId = null;
 
-  function drawWord(tier) {
+  // Kana tiers: ≤2, 3, 4, 5+ orbs. Kanji tiers: 1 kanji, 2 kanji, 2+ kanji, then
+  // everything mixed (later difficulty comes from decoys and speed). Only words
+  // of the chosen levels are dealt.
+  function buildTiers() {
+    TIERS = [[], [], [], []];
+    if (script === 'kanji') {
+      for (const w of KANJI_WORDS) {
+        if (!levels.includes(w.level)) continue;
+        const n = w.parts.filter((p) => p.need).length;
+        TIERS[n === 1 ? 0 : n === 2 ? 1 : 2].push(w);
+        TIERS[3].push(w);
+      }
+      TIERS[2] = TIERS[2].concat(TIERS[1]);
+    } else {
+      for (const w of KANA_WORDS) {
+        const n = w.parts.length;
+        TIERS[n <= 2 ? 0 : n === 3 ? 1 : n === 4 ? 2 : 3].push(w);
+      }
+    }
+    bags = [[], [], [], []];
+  }
+
+  function drawWord(want) {
+    // Nearest tier that has words (a level filter can empty one).
+    const tier = [0, 1, 2, 3].filter((t) => TIERS[t].length)
+      .sort((x, y) => Math.abs(x - want) - Math.abs(y - want) || y - x)[0];
     if (!bags[tier].length) bags[tier] = Kana.shuffle(TIERS[tier].slice());
     let w = bags[tier].pop();
     if (w.id === lastWordId && bags[tier].length) { bags[tier].unshift(w); w = bags[tier].pop(); }
@@ -241,12 +334,12 @@
     hearts: SURVIVAL_HEARTS,
     score: 0, combo: 0, maxCombo: 0,
     hits: 0, mistakes: 0, wordsDone: 0,
-    word: null, tokens: [], idx: 0, wordMistakes: 0, hinted: false, showRomaji: false, wordTime: 0,
+    word: null, layout: [], tokens: [], idx: 0, wordMistakes: 0, hinted: false, showRomaji: false, wordTime: 0,
     sinceProgress: 0, sinceVoice: 0,
     orbs: [], queue: [], halves: [], parts: [], texts: [], petals: [], trail: [],
     spawnT: 0, interT: 0, endT: 0,
     glow: 0, shownGlow: 0, flash: 0, redFlash: 0, shake: 0,
-    learned: [],
+    learned: [], mixups: new Map(),
   };
 
   // ---------- Banner ----------
@@ -261,16 +354,27 @@
   // ---------- Word panel ----------
   function renderSlots(shakeIdx = -1) {
     ui.slots.innerHTML = '';
-    S.tokens.forEach((tok, i) => {
+    let i = -1;
+    for (const part of S.layout) {
       const el = document.createElement('div');
       el.className = 'slot';
+      if (!part.need) {
+        // Okurigana / particles: already written, nothing to cut.
+        el.classList.add('kana-fixed');
+        el.textContent = part.ch;
+        ui.slots.appendChild(el);
+        continue;
+      }
+      i++;
+      const tok = part.ch;
+      if (script === 'kanji') el.classList.add('kanji-slot');
       if (i < S.idx) {
         el.classList.add('filled');
         if (i !== S.idx - 1) el.style.animation = 'none';
         el.textContent = tok;
         const ro = document.createElement('span');
         ro.className = 'ro';
-        ro.textContent = label(tok);
+        ro.textContent = label(tok, i);
         el.appendChild(ro);
       } else {
         if (i === S.idx && S.mode === 'playing') {
@@ -281,12 +385,12 @@
           // Learner aid: the sound each remaining kana makes.
           const hint = document.createElement('span');
           hint.className = 'ro-hint';
-          hint.textContent = label(tok);
+          hint.textContent = label(tok, i);
           el.appendChild(hint);
         }
       }
       ui.slots.appendChild(el);
-    });
+    }
   }
 
   function sayWord() {
@@ -294,6 +398,7 @@
     ui.replayBtn.classList.remove('ping');
     void ui.replayBtn.offsetWidth;
     ui.replayBtn.classList.add('ping');
+    ui.voiceNote.textContent = I18N.tm('noVoice', script);
     ui.voiceNote.classList.toggle('hidden', ok);
     S.sinceVoice = 0;
   }
@@ -316,14 +421,16 @@
   function revealRomaji() {
     if (S.showRomaji || !S.word) return;
     S.showRomaji = true;
-    ui.meaning.textContent = S.word.romaji;
+    // Kanji: the reading plus the meaning, so the sound can be tied to a word.
+    ui.meaning.textContent = script === 'kanji' ? `${S.word.hint} · ${S.word[I18N.lang] || S.word.en}` : S.word.hint;
     ui.meaning.classList.add('show', 'romaji-hint');
     renderSlots();
   }
 
   function beginWord() {
     S.word = drawWord(tierFor(S.wordsDone));
-    S.tokens = Kana.tokenize(S.word.kana);
+    S.layout = S.word.parts;
+    S.tokens = S.layout.filter((p) => p.need).map((p) => p.ch);
     S.idx = 0;
     S.wordMistakes = 0;
     S.hinted = false;
@@ -342,16 +449,18 @@
   // ---------- Spawning ----------
   function difficulty() {
     const d = S.wordsDone;
+    // Kanji words have few orbs, and dodging look-alikes is the lesson: one more decoy.
+    const extra = script === 'kanji' ? 1 : 0;
     if (gameMode === 'sprint') {
       // Gentler pacing: floatier orbs, calmer waves, fewer decoys.
       return {
-        decoys: Math.min(1 + Math.floor(d / 4), 3),
+        decoys: Math.min(1 + extra + Math.floor(d / 4), 3 + extra),
         interval: lerp(1.9, 1.15, clamp(d / 18, 0, 1)),
         gravity: 0.75,
       };
     }
     return {
-      decoys: Math.min(1 + Math.floor(d / 3), 4),
+      decoys: Math.min(1 + extra + Math.floor(d / 3), 4 + extra),
       interval: lerp(1.6, 0.9, clamp(d / 16, 0, 1)),
       gravity: 1 + Math.min(d, 24) * 0.014,
     };
@@ -377,7 +486,9 @@
     const nDecoy = Math.max(0, Math.round(diff.decoys * rand(0.6, 1.15)));
     // Decoys are never part of this word, nor already in the sky.
     const exclude = new Set([...S.tokens, ...S.orbs.map((o) => o.tok), ...S.queue.map((q) => q.tok)]);
-    batch.push(...Kana.decoys(next, exclude, nDecoy));
+    batch.push(...(script === 'kanji'
+      ? Kanji.decoys(next, exclude, Math.max(1, nDecoy), levels)
+      : Kana.decoys(next, exclude, nDecoy)));
 
     const room = Math.max(0, MAX_ORBS - S.orbs.length - S.queue.length);
     let wave = batch.slice(0, Math.max(room, batch[0] === next ? 1 : 0));
@@ -433,6 +544,7 @@
   }
 
   function correctCut(o, angle) {
+    const at = S.idx;
     S.idx++;
     S.hits++;
     S.combo++;
@@ -453,7 +565,7 @@
     S.glow = clamp(S.combo / LANTERNS, 0, 1);
 
     addText(o.x, o.y - 8, o.tok, '#fff4d6', 34, true);
-    addText(o.x, o.y + 26, label(o.tok) + '  +' + pts, '#ffc65c', 16);
+    addText(o.x, o.y + 26, label(o.tok, at) + '  +' + pts, '#ffc65c', 16);
     splitOrb(o, angle, true);
     burst(o.x, o.y, 16 + Math.min(S.combo, 16), HOT_COLORS);
     S.parts.push({ type: 'ring', x: o.x, y: o.y, r: o.r * 0.7, vr: 380, life: 0.35, t: 0, color: '#ffe2b0' });
@@ -481,9 +593,15 @@
     S.orbs.forEach((x) => { if (x.tok === S.tokens[S.idx]) x.hint = true; });
 
     revealRomaji();
+    const need = S.tokens[S.idx];
     const early = S.tokens.indexOf(o.tok, S.idx) > S.idx;
     addText(o.x, o.y - 8, o.tok + ' ✕', '#ff6b6b', 30, true);
-    addText(o.x, o.y + 24, early ? I18N.t('wrongOrder') : label(o.tok), '#ffb0a0', 15);
+    addText(o.x, o.y + 24, early ? I18N.t('wrongOrder') : gist(o.tok), '#ffb0a0', 15);
+    if (!early) {
+      // Remember the mix-up (needed vs cut) for the end-screen review.
+      const key = need + '|' + o.tok;
+      S.mixups.set(key, (S.mixups.get(key) || 0) + 1);
+    }
     splitOrb(o, angle, false);
     burst(o.x, o.y, 10, ['#ff6b6b', '#7a2a3a', '#3a1424']);
     sfxWrong();
@@ -510,13 +628,13 @@
     S.learned.push({ word: S.word, perfect });
 
     S.mode = 'interlude';
-    S.interT = INTERLUDE;
+    S.interT = script === 'kanji' ? INTERLUDE + 0.5 : INTERLUDE; // a moment to read the meaning
     renderSlots();
     const gloss = S.word[I18N.lang] || S.word.en;
-    ui.meaning.textContent = `${S.word.romaji} · ${gloss}`;
+    ui.meaning.textContent = `${S.word.hint} · ${gloss}`;
     ui.meaning.classList.remove('romaji-hint');
     ui.meaning.classList.add('show');
-    showBanner(S.word.kana, perfect ? I18N.t('perfect').replace('{n}', bonus) : '+' + bonus);
+    showBanner(S.word.text, perfect ? I18N.t('perfect').replace('{n}', bonus) : '+' + bonus);
     sfxWord(perfect);
     setTimeout(() => { if (S.mode === 'interlude') Voice.say(S.word); }, 380);
 
@@ -625,8 +743,10 @@
       time: SPRINT_SECONDS, hearts: SURVIVAL_HEARTS,
       score: 0, combo: 0, maxCombo: 0, hits: 0, mistakes: 0, wordsDone: 0,
       orbs: [], queue: [], halves: [], parts: [], texts: [], trail: [],
-      glow: 0, flash: 0, redFlash: 0, shake: 0, learned: [], endT: 0,
+      glow: 0, flash: 0, redFlash: 0, shake: 0, learned: [], mixups: new Map(), endT: 0,
     });
+    buildTiers();
+    lastWordId = null;
     lanternLitAt.fill(0);
     lastHearts = -1;
     ui.menu.classList.add('hidden');
@@ -638,7 +758,7 @@
   }
 
   function rankFor(score) {
-    const t = I18N.t;
+    const t = (k) => I18N.tm(k, script);
     if (score >= 4000) return [t('rankSenseiTitle'), t('rankSenseiFlavor')];
     if (score >= 2500) return [t('rankNinjaTitle'), t('rankNinjaFlavor')];
     if (score >= 1200) return [t('rankApprenticeTitle'), t('rankApprenticeFlavor')];
@@ -659,6 +779,7 @@
     const total = S.hits + S.mistakes;
     ui.statAccuracy.textContent = (total ? Math.round((S.hits / total) * 100) : 0) + '%';
     renderLearned();
+    renderMixups();
     setupLeaderboard();
     ui.end.classList.remove('hidden');
   }
@@ -675,19 +796,46 @@
     for (const { word, perfect } of S.learned) {
       const b = document.createElement('button');
       b.className = 'word-chip' + (perfect ? ' perfect' : '');
-      const k = document.createElement('span'); k.className = 'kana'; k.textContent = word.kana;
+      const k = document.createElement('span'); k.className = 'kana'; k.textContent = word.text;
       const g = document.createElement('span'); g.className = 'gloss';
-      g.textContent = `${word.romaji} · ${word[I18N.lang] || word.en}`;
+      g.textContent = `${word.hint} · ${word[I18N.lang] || word.en}`;
       b.append(k, g);
       b.addEventListener('click', () => Voice.say(word));
       ui.learnedList.appendChild(b);
     }
   }
-  I18N.onChange(() => { if (S.mode === 'end') renderLearned(); });
+  // The look-alikes the player cut instead of the right one, most frequent first.
+  function renderMixups() {
+    ui.mixupsList.innerHTML = '';
+    const rows = [...S.mixups.entries()].sort((a, b) => b[1] - a[1]).slice(0, 6);
+    ui.mixups.classList.toggle('hidden', !rows.length);
+    for (const [key, n] of rows) {
+      const [need, cut] = key.split('|');
+      const row = document.createElement('div');
+      row.className = 'mixup';
+      const add = (cls, text) => {
+        const el = document.createElement('span');
+        el.className = cls;
+        el.textContent = text;
+        row.appendChild(el);
+      };
+      add('ch ok', need); add('m', gist(need));
+      add('neq', '≠');
+      add('ch bad', cut); add('m', gist(cut));
+      if (n > 1) add('n', '×' + n);
+      ui.mixupsList.appendChild(row);
+    }
+  }
+  I18N.onChange(() => { if (S.mode === 'end') { renderLearned(); renderMixups(); } });
 
-  // ---------- Leaderboard (per-mode high scores, stored locally) ----------
+  // ---------- Leaderboard (per script + mode high scores, stored locally) ----------
+  // Kana keeps the original 'sprint'/'survival' boards so old scores survive.
+  function boardKey() {
+    return script === 'kanji' ? 'kanji-' + gameMode : gameMode;
+  }
+
   function renderLeaderboard(highlightName) {
-    const rows = Leaderboard.top(gameMode);
+    const rows = Leaderboard.top(boardKey());
     ui.leaderboardBody.innerHTML = '';
     if (rows.length === 0) {
       const tr = document.createElement('tr');
@@ -714,7 +862,7 @@
 
   function setupLeaderboard() {
     ui.hsEntry.classList.add('hidden');
-    if (Leaderboard.qualifies(gameMode, S.score)) {
+    if (Leaderboard.qualifies(boardKey(), S.score)) {
       ui.hsName.value = Leaderboard.lastName();
       ui.hsEntry.classList.remove('hidden');
     }
@@ -726,7 +874,7 @@
     const raw = ui.hsName.value;
     // Match leaderboard.js's cleanName so we can highlight the saved row.
     const savedName = raw.trim().slice(0, 24) || I18N.t('anonName');
-    Leaderboard.submit(gameMode, raw, S.score);
+    Leaderboard.submit(boardKey(), raw, S.score);
     ui.hsEntry.classList.add('hidden');
     renderLeaderboard(savedName);
   }
@@ -1265,5 +1413,5 @@
   requestAnimationFrame(frame);
 
   // Test hook (used by automated checks; harmless in play).
-  window.__kanaSlash = { S, startGame, sliceSegment };
+  window.__kanaSlash = { S, startGame, sliceSegment, setScript };
 })();
