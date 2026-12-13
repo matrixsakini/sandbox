@@ -150,7 +150,7 @@ the trivia sessions, under `chores:*` keys) and the page polls every few seconds
 ## Question Bank (Phase 1)
 
 Static questions are loaded from `src/main/resources/questions/` at startup (one JSON file per topic, auto-discovered).
-Available topics: **science**, **history**, **technology**, **modern-java**, **design-patterns**, **reactor** (10 questions each).
+Available topics: **science**, **history**, **technology**, **modern-java**, **design-patterns**, **reactor**, **sailor-moon**, **usa**, **north-carolina**, **virginia**, **colorado**, **washington-state**, **state-showdown** (compares NC, VA, CO and WA). See `DEV_CHEATSHEET.md` for per-topic counts.
 
 ## Phase 2: LLM Question Generation
 

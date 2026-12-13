@@ -5,8 +5,8 @@
 | Property | Value |
 |---|---|
 | Base URL | `http://localhost:8080` |
-| Topics | `science`, `history`, `technology` |
-| Questions per topic | 10 (30 total) |
+| Topics | `science`, `history`, `technology`, `modern-java`, `design-patterns`, `reactor`, `sailor-moon`, `usa`, `north-carolina`, `virginia`, `colorado`, `washington-state`, `state-showdown` |
+| Questions per topic | 10–37 (332 total) |
 | Questions per quiz | 10 |
 | Answer timeout | 30 s |
 | Active session TTL | 30 min |
@@ -119,7 +119,7 @@ curl -s -X POST http://localhost:8080/api/v1/quizzes/<session-id>/answers \
 
 ### Get leaderboard
 ```bash
-# topic: science | history | technology
+# topic: any name from GET /api/v1/topics, e.g. science | usa | state-showdown
 curl -s "http://localhost:8080/api/v1/leaderboard?topic=science&top=10" | jq .
 ```
 
@@ -132,4 +132,14 @@ curl -s "http://localhost:8080/api/v1/leaderboard?topic=science&top=10" | jq .
 | science | 10 | 4 | 4 | 2 |
 | history | 10 | 3 | 5 | 2 |
 | technology | 10 | 3 | 4 | 3 |
-| **Total** | **30** | **10** | **13** | **7** |
+| modern-java | 30 | 9 | 12 | 9 |
+| design-patterns | 21 | 7 | 9 | 5 |
+| reactor | 32 | 8 | 15 | 9 |
+| sailor-moon | 30 | 0 | 21 | 9 |
+| usa | 33 | 17 | 12 | 4 |
+| north-carolina | 29 | 9 | 13 | 7 |
+| virginia | 31 | 10 | 15 | 6 |
+| colorado | 29 | 8 | 15 | 6 |
+| washington-state | 30 | 13 | 14 | 3 |
+| state-showdown | 37 | 12 | 18 | 7 |
+| **Total** | **332** | **103** | **157** | **72** |

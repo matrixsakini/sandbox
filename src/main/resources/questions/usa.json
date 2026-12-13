@@ -1,0 +1,431 @@
+[
+  {
+    "id": "usa-1",
+    "topic": "usa",
+    "text": "What is the capital of the United States?",
+    "options": [
+      "Philadelphia",
+      "Washington, D.C.",
+      "New York City",
+      "Boston"
+    ],
+    "correctIndex": 1,
+    "difficulty": "EASY"
+  },
+  {
+    "id": "usa-2",
+    "topic": "usa",
+    "text": "How many states are in the United States?",
+    "options": [
+      "48",
+      "52",
+      "50",
+      "51"
+    ],
+    "correctIndex": 2,
+    "difficulty": "EASY"
+  },
+  {
+    "id": "usa-3",
+    "topic": "usa",
+    "text": "How many stripes are on the U.S. flag?",
+    "options": [
+      "12",
+      "13",
+      "10",
+      "50"
+    ],
+    "correctIndex": 1,
+    "difficulty": "EASY"
+  },
+  {
+    "id": "usa-4",
+    "topic": "usa",
+    "text": "What is the capital of California?",
+    "options": [
+      "Sacramento",
+      "San Diego",
+      "Los Angeles",
+      "San Francisco"
+    ],
+    "correctIndex": 0,
+    "difficulty": "EASY"
+  },
+  {
+    "id": "usa-5",
+    "topic": "usa",
+    "text": "What is the capital of New York State?",
+    "options": [
+      "Rochester",
+      "Albany",
+      "Buffalo",
+      "New York City"
+    ],
+    "correctIndex": 1,
+    "difficulty": "EASY"
+  },
+  {
+    "id": "usa-6",
+    "topic": "usa",
+    "text": "What is the capital of Texas?",
+    "options": [
+      "Dallas",
+      "Houston",
+      "San Antonio",
+      "Austin"
+    ],
+    "correctIndex": 3,
+    "difficulty": "EASY"
+  },
+  {
+    "id": "usa-7",
+    "topic": "usa",
+    "text": "Which is the largest U.S. state by area?",
+    "options": [
+      "California",
+      "Montana",
+      "Alaska",
+      "Texas"
+    ],
+    "correctIndex": 2,
+    "difficulty": "EASY"
+  },
+  {
+    "id": "usa-8",
+    "topic": "usa",
+    "text": "Which is the smallest U.S. state by area?",
+    "options": [
+      "Rhode Island",
+      "Delaware",
+      "Connecticut",
+      "Vermont"
+    ],
+    "correctIndex": 0,
+    "difficulty": "EASY"
+  },
+  {
+    "id": "usa-9",
+    "topic": "usa",
+    "text": "Which U.S. state has the largest population?",
+    "options": [
+      "Texas",
+      "Florida",
+      "California",
+      "New York"
+    ],
+    "correctIndex": 2,
+    "difficulty": "EASY"
+  },
+  {
+    "id": "usa-10",
+    "topic": "usa",
+    "text": "Which is the most populous city in the United States?",
+    "options": [
+      "New York City",
+      "Chicago",
+      "Los Angeles",
+      "Houston"
+    ],
+    "correctIndex": 0,
+    "difficulty": "EASY"
+  },
+  {
+    "id": "usa-11",
+    "topic": "usa",
+    "text": "Which city is nicknamed the \"Windy City\"?",
+    "options": [
+      "Chicago",
+      "Denver",
+      "Cleveland",
+      "Boston"
+    ],
+    "correctIndex": 0,
+    "difficulty": "EASY"
+  },
+  {
+    "id": "usa-12",
+    "topic": "usa",
+    "text": "In which state is Mount Rushmore?",
+    "options": [
+      "South Dakota",
+      "North Dakota",
+      "Wyoming",
+      "Montana"
+    ],
+    "correctIndex": 0,
+    "difficulty": "EASY"
+  },
+  {
+    "id": "usa-13",
+    "topic": "usa",
+    "text": "Which U.S. state is made up entirely of islands?",
+    "options": [
+      "Hawaii",
+      "Florida",
+      "Alaska",
+      "Rhode Island"
+    ],
+    "correctIndex": 0,
+    "difficulty": "EASY"
+  },
+  {
+    "id": "usa-14",
+    "topic": "usa",
+    "text": "On what date is U.S. Independence Day celebrated?",
+    "options": [
+      "June 14",
+      "May 30",
+      "July 14",
+      "July 4"
+    ],
+    "correctIndex": 3,
+    "difficulty": "EASY"
+  },
+  {
+    "id": "usa-15",
+    "topic": "usa",
+    "text": "What is the national bird of the United States?",
+    "options": [
+      "American robin",
+      "Red-tailed hawk",
+      "Wild turkey",
+      "Bald eagle"
+    ],
+    "correctIndex": 3,
+    "difficulty": "EASY"
+  },
+  {
+    "id": "usa-16",
+    "topic": "usa",
+    "text": "Which country gave the Statue of Liberty to the United States?",
+    "options": [
+      "Spain",
+      "United Kingdom",
+      "France",
+      "Italy"
+    ],
+    "correctIndex": 2,
+    "difficulty": "EASY"
+  },
+  {
+    "id": "usa-17",
+    "topic": "usa",
+    "text": "The Golden Gate Bridge is in which city?",
+    "options": [
+      "Portland",
+      "Seattle",
+      "San Francisco",
+      "Los Angeles"
+    ],
+    "correctIndex": 2,
+    "difficulty": "EASY"
+  },
+  {
+    "id": "usa-18",
+    "topic": "usa",
+    "text": "What is the capital of Florida?",
+    "options": [
+      "Tampa",
+      "Tallahassee",
+      "Miami",
+      "Orlando"
+    ],
+    "correctIndex": 1,
+    "difficulty": "MEDIUM"
+  },
+  {
+    "id": "usa-19",
+    "topic": "usa",
+    "text": "What is the capital of Pennsylvania?",
+    "options": [
+      "Philadelphia",
+      "Scranton",
+      "Harrisburg",
+      "Pittsburgh"
+    ],
+    "correctIndex": 2,
+    "difficulty": "MEDIUM"
+  },
+  {
+    "id": "usa-20",
+    "topic": "usa",
+    "text": "What is the capital of Illinois?",
+    "options": [
+      "Peoria",
+      "Chicago",
+      "Rockford",
+      "Springfield"
+    ],
+    "correctIndex": 3,
+    "difficulty": "MEDIUM"
+  },
+  {
+    "id": "usa-21",
+    "topic": "usa",
+    "text": "What is the capital of Nevada?",
+    "options": [
+      "Henderson",
+      "Las Vegas",
+      "Carson City",
+      "Reno"
+    ],
+    "correctIndex": 2,
+    "difficulty": "MEDIUM"
+  },
+  {
+    "id": "usa-22",
+    "topic": "usa",
+    "text": "What is the capital of Alaska?",
+    "options": [
+      "Juneau",
+      "Anchorage",
+      "Sitka",
+      "Fairbanks"
+    ],
+    "correctIndex": 0,
+    "difficulty": "MEDIUM"
+  },
+  {
+    "id": "usa-23",
+    "topic": "usa",
+    "text": "Which state was the last to join the Union, in 1959?",
+    "options": [
+      "Arizona",
+      "Alaska",
+      "Hawaii",
+      "New Mexico"
+    ],
+    "correctIndex": 2,
+    "difficulty": "MEDIUM"
+  },
+  {
+    "id": "usa-24",
+    "topic": "usa",
+    "text": "Which state was the first to ratify the U.S. Constitution?",
+    "options": [
+      "Virginia",
+      "Pennsylvania",
+      "Massachusetts",
+      "Delaware"
+    ],
+    "correctIndex": 3,
+    "difficulty": "MEDIUM"
+  },
+  {
+    "id": "usa-25",
+    "topic": "usa",
+    "text": "What is the highest mountain in the United States?",
+    "options": [
+      "Mount Rainier",
+      "Mount Whitney",
+      "Denali",
+      "Mount Elbert"
+    ],
+    "correctIndex": 2,
+    "difficulty": "MEDIUM"
+  },
+  {
+    "id": "usa-26",
+    "topic": "usa",
+    "text": "The Four Corners is where Arizona, Colorado, New Mexico and which other state meet?",
+    "options": [
+      "Wyoming",
+      "Utah",
+      "Texas",
+      "Nevada"
+    ],
+    "correctIndex": 1,
+    "difficulty": "MEDIUM"
+  },
+  {
+    "id": "usa-27",
+    "topic": "usa",
+    "text": "Which Great Lake lies entirely within the United States?",
+    "options": [
+      "Lake Erie",
+      "Lake Huron",
+      "Lake Michigan",
+      "Lake Superior"
+    ],
+    "correctIndex": 2,
+    "difficulty": "MEDIUM"
+  },
+  {
+    "id": "usa-28",
+    "topic": "usa",
+    "text": "Which river forms much of the border between Texas and Mexico?",
+    "options": [
+      "Rio Grande",
+      "Pecos River",
+      "Red River",
+      "Colorado River"
+    ],
+    "correctIndex": 0,
+    "difficulty": "MEDIUM"
+  },
+  {
+    "id": "usa-29",
+    "topic": "usa",
+    "text": "Thanksgiving in the U.S. falls on which day?",
+    "options": [
+      "The last Monday of November",
+      "November 1",
+      "The first Thursday of December",
+      "The fourth Thursday of November"
+    ],
+    "correctIndex": 3,
+    "difficulty": "MEDIUM"
+  },
+  {
+    "id": "usa-30",
+    "topic": "usa",
+    "text": "Which is the only U.S. state that borders exactly one other state?",
+    "options": [
+      "Washington",
+      "Florida",
+      "Maine",
+      "Rhode Island"
+    ],
+    "correctIndex": 2,
+    "difficulty": "HARD"
+  },
+  {
+    "id": "usa-31",
+    "topic": "usa",
+    "text": "Which is the least populous U.S. state capital?",
+    "options": [
+      "Augusta, Maine",
+      "Pierre, South Dakota",
+      "Juneau, Alaska",
+      "Montpelier, Vermont"
+    ],
+    "correctIndex": 3,
+    "difficulty": "HARD"
+  },
+  {
+    "id": "usa-32",
+    "topic": "usa",
+    "text": "What is the capital of Kentucky?",
+    "options": [
+      "Louisville",
+      "Bowling Green",
+      "Lexington",
+      "Frankfort"
+    ],
+    "correctIndex": 3,
+    "difficulty": "HARD"
+  },
+  {
+    "id": "usa-33",
+    "topic": "usa",
+    "text": "Which state has the most counties (254)?",
+    "options": [
+      "California",
+      "Texas",
+      "Georgia",
+      "Virginia"
+    ],
+    "correctIndex": 1,
+    "difficulty": "HARD"
+  }
+]

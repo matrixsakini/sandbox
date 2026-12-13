@@ -1,0 +1,379 @@
+[
+  {
+    "id": "co-1",
+    "topic": "colorado",
+    "text": "What is the capital of Colorado?",
+    "options": [
+      "Denver",
+      "Colorado Springs",
+      "Aurora",
+      "Boulder"
+    ],
+    "correctIndex": 0,
+    "difficulty": "EASY"
+  },
+  {
+    "id": "co-2",
+    "topic": "colorado",
+    "text": "What is Colorado's nickname?",
+    "options": [
+      "The Centennial State",
+      "The Mountain State",
+      "The Silver State",
+      "The Treasure State"
+    ],
+    "correctIndex": 0,
+    "difficulty": "EASY"
+  },
+  {
+    "id": "co-3",
+    "topic": "colorado",
+    "text": "Denver is nicknamed the \"Mile High City.\" Roughly how high is it?",
+    "options": [
+      "About 10,000 feet",
+      "About 14,000 feet",
+      "About 5,280 feet",
+      "About 1,000 feet"
+    ],
+    "correctIndex": 2,
+    "difficulty": "EASY"
+  },
+  {
+    "id": "co-4",
+    "topic": "colorado",
+    "text": "The U.S. Air Force Academy is in which Colorado city?",
+    "options": [
+      "Fort Collins",
+      "Denver",
+      "Colorado Springs",
+      "Pueblo"
+    ],
+    "correctIndex": 2,
+    "difficulty": "EASY"
+  },
+  {
+    "id": "co-5",
+    "topic": "colorado",
+    "text": "What is the name of Denver's NFL team?",
+    "options": [
+      "Denver Broncos",
+      "Colorado Rockies",
+      "Colorado Avalanche",
+      "Denver Nuggets"
+    ],
+    "correctIndex": 0,
+    "difficulty": "EASY"
+  },
+  {
+    "id": "co-6",
+    "topic": "colorado",
+    "text": "Which of these is a famous Colorado ski resort town?",
+    "options": [
+      "Vail",
+      "Park City",
+      "Jackson Hole",
+      "Sun Valley"
+    ],
+    "correctIndex": 0,
+    "difficulty": "EASY"
+  },
+  {
+    "id": "co-7",
+    "topic": "colorado",
+    "text": "Red Rocks, near Denver, is famous as what?",
+    "options": [
+      "A ski resort",
+      "A gold mine",
+      "An open-air concert amphitheatre",
+      "A dinosaur museum"
+    ],
+    "correctIndex": 2,
+    "difficulty": "EASY"
+  },
+  {
+    "id": "co-8",
+    "topic": "colorado",
+    "text": "Which national park has the tallest sand dunes in North America?",
+    "options": [
+      "Death Valley National Park",
+      "Arches National Park",
+      "White Sands National Park",
+      "Great Sand Dunes National Park"
+    ],
+    "correctIndex": 3,
+    "difficulty": "EASY"
+  },
+  {
+    "id": "co-9",
+    "topic": "colorado",
+    "text": "Why is Colorado called the Centennial State?",
+    "options": [
+      "It has 100 peaks over 14,000 feet",
+      "It has 100 counties",
+      "It joined the Union in 1876, 100 years after the Declaration of Independence",
+      "Denver was founded 100 years before statehood"
+    ],
+    "correctIndex": 2,
+    "difficulty": "MEDIUM"
+  },
+  {
+    "id": "co-10",
+    "topic": "colorado",
+    "text": "What is Colorado's highest peak?",
+    "options": [
+      "Longs Peak",
+      "Pikes Peak",
+      "Mount Elbert",
+      "Mount Massive"
+    ],
+    "correctIndex": 2,
+    "difficulty": "MEDIUM"
+  },
+  {
+    "id": "co-11",
+    "topic": "colorado",
+    "text": "Roughly how many \"fourteeners\" (peaks over 14,000 ft) does Colorado have?",
+    "options": [
+      "About 5",
+      "More than 50",
+      "Over 200",
+      "About 15"
+    ],
+    "correctIndex": 1,
+    "difficulty": "MEDIUM"
+  },
+  {
+    "id": "co-12",
+    "topic": "colorado",
+    "text": "The view from Pikes Peak inspired which song?",
+    "options": [
+      "This Land Is Your Land",
+      "The Star-Spangled Banner",
+      "Rocky Mountain High",
+      "America the Beautiful"
+    ],
+    "correctIndex": 3,
+    "difficulty": "MEDIUM"
+  },
+  {
+    "id": "co-13",
+    "topic": "colorado",
+    "text": "Mesa Verde National Park is known for what?",
+    "options": [
+      "Geysers",
+      "Ancestral Puebloan cliff dwellings",
+      "Giant sequoias",
+      "Glaciers"
+    ],
+    "correctIndex": 1,
+    "difficulty": "MEDIUM"
+  },
+  {
+    "id": "co-14",
+    "topic": "colorado",
+    "text": "The Colorado River begins in which national park?",
+    "options": [
+      "Grand Canyon National Park",
+      "Rocky Mountain National Park",
+      "Canyonlands National Park",
+      "Mesa Verde National Park"
+    ],
+    "correctIndex": 1,
+    "difficulty": "MEDIUM"
+  },
+  {
+    "id": "co-15",
+    "topic": "colorado",
+    "text": "Which of these states does NOT border Colorado?",
+    "options": [
+      "Idaho",
+      "Oklahoma",
+      "Kansas",
+      "Utah"
+    ],
+    "correctIndex": 0,
+    "difficulty": "MEDIUM"
+  },
+  {
+    "id": "co-16",
+    "topic": "colorado",
+    "text": "In which Colorado city is the original Coors brewery?",
+    "options": [
+      "Boulder",
+      "Fort Collins",
+      "Golden",
+      "Durango"
+    ],
+    "correctIndex": 2,
+    "difficulty": "MEDIUM"
+  },
+  {
+    "id": "co-17",
+    "topic": "colorado",
+    "text": "What does the Spanish name \"Colorado\" mean?",
+    "options": [
+      "Big river",
+      "Colored red",
+      "Snowy peaks",
+      "High land"
+    ],
+    "correctIndex": 1,
+    "difficulty": "MEDIUM"
+  },
+  {
+    "id": "co-18",
+    "topic": "colorado",
+    "text": "What was the slogan of the 1858–59 Colorado gold rush?",
+    "options": [
+      "Pikes Peak or Bust",
+      "Gold or Glory",
+      "Eureka!",
+      "Go West, Young Man"
+    ],
+    "correctIndex": 0,
+    "difficulty": "MEDIUM"
+  },
+  {
+    "id": "co-19",
+    "topic": "colorado",
+    "text": "What is Colorado's state animal?",
+    "options": [
+      "Mountain lion",
+      "Black bear",
+      "Rocky Mountain bighorn sheep",
+      "Elk"
+    ],
+    "correctIndex": 2,
+    "difficulty": "MEDIUM"
+  },
+  {
+    "id": "co-20",
+    "topic": "colorado",
+    "text": "What is Colorado's state flower?",
+    "options": [
+      "Rocky Mountain columbine",
+      "Sagebrush",
+      "Mountain laurel",
+      "Bitterroot"
+    ],
+    "correctIndex": 0,
+    "difficulty": "MEDIUM"
+  },
+  {
+    "id": "co-21",
+    "topic": "colorado",
+    "text": "Which Estes Park hotel inspired Stephen King's \"The Shining\"?",
+    "options": [
+      "The Brown Palace",
+      "The Broadmoor",
+      "The Stanley Hotel",
+      "Hotel Jerome"
+    ],
+    "correctIndex": 2,
+    "difficulty": "MEDIUM"
+  },
+  {
+    "id": "co-22",
+    "topic": "colorado",
+    "text": "Colorado has the highest ___ of any U.S. state.",
+    "options": [
+      "Mean elevation",
+      "Population",
+      "Total area",
+      "Number of lakes"
+    ],
+    "correctIndex": 0,
+    "difficulty": "MEDIUM"
+  },
+  {
+    "id": "co-23",
+    "topic": "colorado",
+    "text": "What is the name of Colorado's NHL team?",
+    "options": [
+      "Colorado Rapids",
+      "Colorado Rockies",
+      "Denver Blizzard",
+      "Colorado Avalanche"
+    ],
+    "correctIndex": 3,
+    "difficulty": "MEDIUM"
+  },
+  {
+    "id": "co-24",
+    "topic": "colorado",
+    "text": "Which step of the Colorado State Capitol is marked as exactly one mile above sea level?",
+    "options": [
+      "The 13th step",
+      "The 1st step",
+      "The 21st step",
+      "The 7th step"
+    ],
+    "correctIndex": 0,
+    "difficulty": "HARD"
+  },
+  {
+    "id": "co-25",
+    "topic": "colorado",
+    "text": "Which river carved the Black Canyon of the Gunnison?",
+    "options": [
+      "Colorado River",
+      "Platte River",
+      "Gunnison River",
+      "Arkansas River"
+    ],
+    "correctIndex": 2,
+    "difficulty": "HARD"
+  },
+  {
+    "id": "co-26",
+    "topic": "colorado",
+    "text": "The Royal Gorge Bridge spans which river?",
+    "options": [
+      "Colorado River",
+      "South Platte River",
+      "Rio Grande",
+      "Arkansas River"
+    ],
+    "correctIndex": 3,
+    "difficulty": "HARD"
+  },
+  {
+    "id": "co-27",
+    "topic": "colorado",
+    "text": "Which Colorado town is the highest incorporated city in the U.S., at over 10,000 feet?",
+    "options": [
+      "Aspen",
+      "Telluride",
+      "Leadville",
+      "Breckenridge"
+    ],
+    "correctIndex": 2,
+    "difficulty": "HARD"
+  },
+  {
+    "id": "co-28",
+    "topic": "colorado",
+    "text": "What is Colorado's official state fossil?",
+    "options": [
+      "Stegosaurus",
+      "Allosaurus",
+      "Triceratops",
+      "Tyrannosaurus rex"
+    ],
+    "correctIndex": 0,
+    "difficulty": "HARD"
+  },
+  {
+    "id": "co-29",
+    "topic": "colorado",
+    "text": "The highest paved road in North America climbs which Colorado peak?",
+    "options": [
+      "Pikes Peak",
+      "Mount Blue Sky (formerly Mount Evans)",
+      "Mount Elbert",
+      "Longs Peak"
+    ],
+    "correctIndex": 1,
+    "difficulty": "HARD"
+  }
+]
