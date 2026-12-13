@@ -19,3 +19,10 @@ services:
     name: word-nook
     staticPublishPath: word-nook
     buildCommand: ""
+
+  # Kana Slash — static katakana listening/slashing game, no build step needed.
+  - type: web
+    runtime: static
+    name: kana-slash
+    staticPublishPath: kana-slash
+    buildCommand: ""
