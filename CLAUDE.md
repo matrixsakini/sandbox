@@ -4,11 +4,12 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Repository layout
 
-Three independent components share this repo — changes to one never require touching the others:
+Independent components share this repo — changes to one never require touching the others:
 
 - **`src/` + `pom.xml`** — the Trivia Service: a reactive Spring Boot quiz backend (the main project, detailed below)
 - **`moon-merge/`** — standalone browser merge-puzzle game (vanilla JS, no build step; has its own CLAUDE.md)
 - **`moon-slash/`** — standalone browser slashing game (vanilla JS, no build step; has its own CLAUDE.md)
+- **`kana-slash/`** — standalone katakana listening + slashing game, sibling of moon-slash (vanilla JS, no build step; has its own CLAUDE.md)
 
 `render.yaml` deploys these to Render (backend as a Docker web service, games as static sites).
 

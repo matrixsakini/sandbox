@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Kana Slash — Katakana Practice</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏮</text></svg>">
+</head>
+<body>
+  <canvas id="game"></canvas>
+
+  <div id="hud" class="hidden">
+    <div id="glow-bar"><div id="glow-fill"></div></div>
+    <div id="hud-row">
+      <div id="score-box"><span class="hud-label" data-i18n="scoreLabel">score</span><span id="score">0</span></div>
+      <div id="timer">60</div>
+      <div id="combo-box"><span class="hud-label" data-i18n="comboLabel">combo</span><span id="combo">—</span></div>
+    </div>
+    <div id="word-panel">
+      <button id="replay-btn" data-i18n-title="replayTitle" title="hear the word again">🔊</button>
+      <div id="slots"></div>
+    </div>
+    <div id="word-meaning"></div>
+    <div id="voice-note" class="hidden" data-i18n="noVoice"></div>
+  </div>
+
+  <div id="banner" class="hidden"><div id="banner-text"></div><div id="banner-sub"></div></div>
+
+  <div id="menu" class="overlay">
+    <div class="panel">
+      <div class="crown">🏮 ✦ 🏮</div>
+      <h1>Kana Slash</h1>
+      <div class="jp-title">カナ・スラッシュ</div>
+      <p class="tagline" data-i18n="tagline">Listen. Then slice the sound.</p>
+      <p class="instructions" data-i18n="instructions"></p>
+      <div class="mode-switch">
+        <button class="mode-card" data-mode="sprint">
+          <span class="mode-name" data-i18n="modeSprintName">Sprint</span>
+          <span class="mode-desc" data-i18n="modeSprintDesc"></span>
+        </button>
+        <button class="mode-card" data-mode="survival">
+          <span class="mode-name" data-i18n="modeSurvivalName">Survival</span>
+          <span class="mode-desc" data-i18n="modeSurvivalDesc"></span>
+        </button>
+      </div>
+      <button id="start-btn" data-i18n="startBtn">Begin ✦</button>
+      <p class="hint" data-i18n="hint"></p>
+      <div class="lang-switch">
+        <button data-lang="en">EN</button>
+        <button data-lang="tr">TR</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="end" class="overlay hidden">
+    <div class="panel">
+      <div class="crown">🏮</div>
+      <h2 id="rank-title"></h2>
+      <p id="rank-flavor" class="tagline"></p>
+      <div id="stats">
+        <div class="stat"><span class="stat-num" id="stat-score">0</span><span class="stat-label" data-i18n="statScore">score</span></div>
+        <div class="stat"><span class="stat-num" id="stat-words">0</span><span class="stat-label" data-i18n="statWords">words</span></div>
+        <div class="stat"><span class="stat-num" id="stat-combo">0</span><span class="stat-label" data-i18n="statCombo">best combo</span></div>
+        <div class="stat"><span class="stat-num" id="stat-accuracy">0%</span><span class="stat-label" data-i18n="statAccuracy">accuracy</span></div>
+      </div>
+
+      <div id="learned">
+        <h3 data-i18n="learnedTitle">Words you sliced</h3>
+        <div id="learned-list"></div>
+      </div>
+
+      <div id="board">
+        <h3 id="board-title" data-i18n="leaderboardTitle">Lantern Hall</h3>
+        <div id="hs-entry" class="hidden">
+          <p id="hs-prompt" data-i18n="hsPrompt"></p>
+          <div id="hs-row">
+            <input id="hs-name" type="text" maxlength="24" data-i18n-placeholder="hsPlaceholder" placeholder="your name" />
+            <button id="hs-save" data-i18n="hsSave">Save ✦</button>
+          </div>
+        </div>
+        <table id="leaderboard">
+          <thead><tr>
+            <th data-i18n="colRank">#</th>
+            <th data-i18n="colPlayer">Ninja</th>
+            <th data-i18n="colScore">Score</th>
+          </tr></thead>
+          <tbody id="leaderboard-body"></tbody>
+        </table>
+      </div>
+
+      <button id="retry-btn" data-i18n="retryBtn">Slice again ⚔</button>
+      <button id="menu-btn" class="link-btn" data-i18n="menuBtn">menu</button>
+    </div>
+  </div>
+
+  <button id="mute-btn" title="toggle sound effects">♪</button>
+
+  <script src="i18n.js"></script>
+  <script src="leaderboard.js"></script>
+  <script src="kana.js"></script>
+  <script src="words.js"></script>
+  <script src="speech.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
