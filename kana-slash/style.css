@@ -464,7 +464,7 @@ button:hover {
   justify-content: center;
   align-items: center;
   gap: 14px;
-  margin-top: 6px;
+  margin-top: 24px; /* room for furigana above kanji slots */
 }
 
 #replay-btn {
@@ -488,7 +488,9 @@ button:hover {
 
 .slot {
   position: relative;
-  width: 46px;
+  min-width: 46px;   /* widens for long romaji (hidari, chūgoku) */
+  padding: 0 6px;
+  box-sizing: border-box;
   height: 54px;
   border-radius: 10px;
   border: 1px solid rgba(255, 255, 255, 0.22);
@@ -629,14 +631,14 @@ button:hover {
 #end .panel { max-height: 100vh; overflow-y: auto; }
 
 @media (max-width: 520px) {
-  .slot { width: 36px; height: 44px; font-size: 22px; }
+  .slot { min-width: 36px; height: 44px; font-size: 22px; padding: 0 4px; }
   #slots { gap: 5px; }
   #replay-btn { width: 40px; height: 40px; font-size: 18px; }
   #stats { gap: 20px; }
   .mode-card { min-width: 140px; }
 }
 
-/* Romaji learner aid: appears a few seconds into a word, or after a mistake */
+/* Romaji of each slot still to cut (always shown) */
 .slot .ro-hint {
   font-family: Georgia, serif;
   font-size: 15px;
@@ -662,7 +664,6 @@ button:hover {
   .slot .ro-hint { font-size: 12px; }
 }
 
-.credit { margin-top: 16px; font-size: 11px; letter-spacing: 1px; opacity: 0.4; font-family: var(--jp), serif; }
 
 /* ---------- Kanji Slash: script + level pickers ---------- */
 
@@ -730,18 +731,22 @@ button:hover {
   color: rgba(255, 244, 214, 0.85);
 }
 
-.slot.kanji-slot .ro, .slot.kanji-slot .ro-hint {
+.slot .furi {
   position: absolute;
-  top: -20px;
-  bottom: auto;
+  top: -19px;
   left: -10px;
   right: -10px;
   text-align: center;
   font-family: var(--jp);
-  font-style: normal;
   font-size: 12px;
-  letter-spacing: 0;
+  font-weight: normal;
+  letter-spacing: 1px;
+  color: #ffe9b0;
+  text-shadow: 0 0 8px rgba(255, 198, 92, 0.6);
+  animation: ro-in 0.4s ease-out;
 }
+
+.slot.kana-fixed .ro { color: rgba(255, 233, 176, 0.7); }
 
 /* End screen: look-alikes the player mixed up */
 #mixups { margin: 0 auto 26px; max-width: 480px; }

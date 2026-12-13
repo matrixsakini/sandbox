@@ -2,15 +2,15 @@
  * Kanji Slash vocabulary — N5/N4 words, one pronunciation each.
  *
  * Words, not single kanji, are the unit: 生 alone has many readings, but 先生
- * and 生まれる each have exactly one, so the word clip is unambiguous.
+ * and 生まれる each have exactly one, so the spoken word is unambiguous.
  *
- * Each entry: id (ASCII slug; the clip is audio/k-{id}.mp3), w (the word with
+ * Each entry: id (ASCII slug), w (the word with
  * each kanji's reading in this word in brackets: '先[せん]生[せい]',
  * '生[う]まれる'), and the meaning per UI language. Every kanji becomes one
  * orb to cut; kana (okurigana etc.) is shown already filled in.
  * The word's level is derived from its kanji (kanji.js): N4 if any kanji is
  * N4, else N5. Avoid jukujikun (今日, 大人, 一人) — their reading can't be
- * split per kanji. After editing, re-run tools/generate_audio.py.
+ * split per kanji.
  */
 window.KanjiWords = [
   // ---- one kanji ----

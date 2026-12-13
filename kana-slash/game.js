@@ -10,7 +10,7 @@
   const SPRINT_SECONDS = 60;
   const SURVIVAL_HEARTS = 3;
   const LANTERNS = 12;          // combo needed to light every lantern
-  const ROMAJI_DELAY = 3;       // s into a word without finishing it → romaji appear on screen
+  const MEANING_DELAY = 3;      // s into a word without finishing it → meaning (and furigana) appear
   const HINT_DELAY = 5;         // s without progress → the next orb glows gold
   const REPLAY_DELAY = 6.5;     // s without progress → the word is said again
   const INTERLUDE = 1.7;        // s between words (timer paused)
@@ -63,14 +63,22 @@
     return { d: Math.hypot(px - (ax + t * dx), py - (ay + t * dy)), t };
   }
 
-  // What a token sounds like (kana: romaji; kanji: its reading in this word).
+  // What a token sounds like, in romaji (kanji: its reading in this word).
   function label(tok, i = -1) {
     if (script === 'kanji') {
       const part = i >= 0 ? S.layout.filter((p) => p.need)[i] : null;
-      return part ? part.reading : Kanji.meaning(tok, I18N.lang);
+      return part ? part.romaji : Kanji.meaning(tok, I18N.lang);
     }
-    if (tok === 'ッ') return I18N.t('tokSokuon');
-    if (tok === 'ー') return I18N.t('tokLong');
+    // In a word, ッ reads as the doubled consonant (painappuru → "p") and ー
+    // as the lengthened vowel (erebētā → "ē"); out of context, as a word.
+    if (tok === 'ッ') {
+      const next = i >= 0 && S.tokens[i + 1];
+      return next ? Kana.fromKana('ッ', next) || I18N.t('tokSokuon') : I18N.t('tokSokuon');
+    }
+    if (tok === 'ー') {
+      const prev = i > 0 && S.tokens[i - 1];
+      return prev ? Kana.fromKana(prev + 'ー').slice(-1) : I18N.t('tokLong');
+    }
     return Kana.romaji(tok);
   }
 
@@ -267,21 +275,49 @@
   I18N.onChange(renderInstructions);
 
   // ---------- Words (shuffle bag per difficulty tier) ----------
-  // Every word becomes { id, script, text, parts: [{ ch, need, reading }], say,
-  // hint (shown as a learner aid), en, tr, level }. `need` parts are orbs.
+  // Every word becomes { id, script, text, parts: [{ ch, need, reading, romaji }],
+  // say (kana for the voice), reading (kana, kanji words only), romaji, en, tr,
+  // level }. `need` parts are orbs; the others are kana already filled in.
   const KANA_WORDS = window.KanaWords.map((w) => ({
-    id: w.id, script: 'kana', text: w.kana, say: w.kana, hint: w.romaji, en: w.en, tr: w.tr, level: 0,
-    parts: Kana.tokenize(w.kana).map((t) => ({ ch: t, need: true, reading: Kana.romaji(t) })),
+    id: w.id, script: 'kana', text: w.kana, say: w.kana, reading: '', romaji: w.romaji, en: w.en, tr: w.tr, level: 0,
+    parts: Kana.tokenize(w.kana).map((t) => ({ ch: t, need: true, reading: t, romaji: null })), // label() at render (ッ/ー are translated)
   }));
-  const KANJI_WORDS = window.KanjiWords.map((w) => {
+
+  // Kanji words get their romaji piece by piece — each kanji's reading, then
+  // each run of kana — so a long vowel never spans a boundary (思う is "omou",
+  // not "omō"), while ッ at the end of a reading still doubles what follows.
+  function kanjiWord(w) {
     const parts = Kanji.parse(w.w).map((p) => ({ ch: p.ch, need: p.kanji, reading: p.reading }));
+    const segs = [];
+    for (const p of parts) {
+      const last = segs[segs.length - 1];
+      if (!p.need && last && !last.need) last.text += p.ch;
+      else segs.push({ need: p.need, text: p.reading, parts: [] });
+      segs[segs.length - 1].parts.push(p);
+    }
+    let romaji = '';
+    segs.forEach((g, i) => {
+      g.romaji = Kana.fromKana(g.text, segs[i + 1] ? segs[i + 1].text : '');
+      romaji += g.romaji;
+      if (g.need) g.parts[0].romaji = g.romaji;
+      else g.parts.forEach((p) => { p.romaji = Kana.fromKana(p.ch); });
+    });
     const reading = parts.map((p) => p.reading).join('');
-    const level = Math.min(...parts.filter((p) => p.need).map((p) => Kanji.level(p.ch)));
     return {
-      id: 'k-' + w.id, script: 'kanji', text: parts.map((p) => p.ch).join(''), say: reading,
-      hint: reading, en: w.en, tr: w.tr, level, parts,
+      id: 'k-' + w.id, script: 'kanji', text: parts.map((p) => p.ch).join(''), say: reading, reading, romaji,
+      en: w.en, tr: w.tr, level: Math.min(...parts.filter((p) => p.need).map((p) => Kanji.level(p.ch))), parts,
     };
-  });
+  }
+  const KANJI_WORDS = window.KanjiWords.map(kanjiWord);
+
+  // Shown under the slots: romaji always; reading/meaning as they are revealed.
+  function wordLine(word, withMeaning) {
+    const bits = [];
+    if (withMeaning && word.reading) bits.push(word.reading);
+    bits.push(word.romaji);
+    if (withMeaning) bits.push(word[I18N.lang] || word.en);
+    return bits.join(' · ');
+  }
 
   let TIERS = [[], [], [], []];
   let bags = [[], [], [], []];
@@ -334,7 +370,7 @@
     hearts: SURVIVAL_HEARTS,
     score: 0, combo: 0, maxCombo: 0,
     hits: 0, mistakes: 0, wordsDone: 0,
-    word: null, layout: [], tokens: [], idx: 0, wordMistakes: 0, hinted: false, showRomaji: false, wordTime: 0,
+    word: null, layout: [], tokens: [], idx: 0, wordMistakes: 0, hinted: false, showMeaning: false, wordTime: 0,
     sinceProgress: 0, sinceVoice: 0,
     orbs: [], queue: [], halves: [], parts: [], texts: [], petals: [], trail: [],
     spawnT: 0, interT: 0, endT: 0,
@@ -352,8 +388,17 @@
   }
 
   // ---------- Word panel ----------
+  // Romaji are always on screen: inside each empty slot (the sound to find)
+  // and under each filled one. Kanji slots also get furigana above once the
+  // meaning is revealed, and keep it after they are cut.
   function renderSlots(shakeIdx = -1) {
     ui.slots.innerHTML = '';
+    const span = (el, cls, text) => {
+      const x = document.createElement('span');
+      x.className = cls;
+      x.textContent = text;
+      el.appendChild(x);
+    };
     let i = -1;
     for (const part of S.layout) {
       const el = document.createElement('div');
@@ -362,32 +407,27 @@
         // Okurigana / particles: already written, nothing to cut.
         el.classList.add('kana-fixed');
         el.textContent = part.ch;
+        span(el, 'ro', part.romaji);
         ui.slots.appendChild(el);
         continue;
       }
       i++;
       const tok = part.ch;
-      if (script === 'kanji') el.classList.add('kanji-slot');
+      const kanji = script === 'kanji';
+      if (kanji) el.classList.add('kanji-slot');
       if (i < S.idx) {
         el.classList.add('filled');
         if (i !== S.idx - 1) el.style.animation = 'none';
         el.textContent = tok;
-        const ro = document.createElement('span');
-        ro.className = 'ro';
-        ro.textContent = label(tok, i);
-        el.appendChild(ro);
+        span(el, 'ro', label(tok, i));
+        if (kanji) span(el, 'furi', part.reading);
       } else {
         if (i === S.idx && S.mode === 'playing') {
           el.classList.add('current');
           if (i === shakeIdx) el.classList.add('shake');
         }
-        if (S.showRomaji) {
-          // Learner aid: the sound each remaining kana makes.
-          const hint = document.createElement('span');
-          hint.className = 'ro-hint';
-          hint.textContent = label(tok, i);
-          el.appendChild(hint);
-        }
+        span(el, 'ro-hint', label(tok, i));
+        if (kanji && S.showMeaning) span(el, 'furi', part.reading);
       }
       ui.slots.appendChild(el);
     }
@@ -417,13 +457,12 @@
     }
   });
 
-  // Show the word's romaji (whole word + under each empty slot).
-  function revealRomaji() {
-    if (S.showRomaji || !S.word) return;
-    S.showRomaji = true;
-    // Kanji: the reading plus the meaning, so the sound can be tied to a word.
-    ui.meaning.textContent = script === 'kanji' ? `${S.word.hint} · ${S.word[I18N.lang] || S.word.en}` : S.word.hint;
-    ui.meaning.classList.add('show', 'romaji-hint');
+  // Learner aid a few seconds in (or after a wrong cut): the meaning, and for
+  // kanji the furigana, so the sound can be tied to a word.
+  function revealMeaning() {
+    if (S.showMeaning || !S.word) return;
+    S.showMeaning = true;
+    ui.meaning.textContent = wordLine(S.word, true);
     renderSlots();
   }
 
@@ -435,15 +474,14 @@
     S.wordMistakes = 0;
     S.hinted = false;
     S.sinceProgress = 0;
-    S.showRomaji = false;
+    S.showMeaning = false;
     S.wordTime = 0;
     S.mode = 'playing';
     S.spawnT = 0.75;
-    ui.meaning.classList.remove('show', 'romaji-hint');
+    ui.meaning.textContent = wordLine(S.word, false);
+    ui.meaning.classList.add('show', 'romaji-hint');
     renderSlots();
     sayWord();
-    // Preload a few likely next words so their clips start instantly.
-    TIERS[tierFor(S.wordsDone + 1)].slice(0, 4).forEach((w) => Voice.preload(w.id));
   }
 
   // ---------- Spawning ----------
@@ -592,7 +630,7 @@
     S.hinted = true;
     S.orbs.forEach((x) => { if (x.tok === S.tokens[S.idx]) x.hint = true; });
 
-    revealRomaji();
+    revealMeaning();
     const need = S.tokens[S.idx];
     const early = S.tokens.indexOf(o.tok, S.idx) > S.idx;
     addText(o.x, o.y - 8, o.tok + ' ✕', '#ff6b6b', 30, true);
@@ -630,8 +668,7 @@
     S.mode = 'interlude';
     S.interT = script === 'kanji' ? INTERLUDE + 0.5 : INTERLUDE; // a moment to read the meaning
     renderSlots();
-    const gloss = S.word[I18N.lang] || S.word.en;
-    ui.meaning.textContent = `${S.word.hint} · ${gloss}`;
+    ui.meaning.textContent = wordLine(S.word, true);
     ui.meaning.classList.remove('romaji-hint');
     ui.meaning.classList.add('show');
     showBanner(S.word.text, perfect ? I18N.t('perfect').replace('{n}', bonus) : '+' + bonus);
@@ -798,7 +835,7 @@
       b.className = 'word-chip' + (perfect ? ' perfect' : '');
       const k = document.createElement('span'); k.className = 'kana'; k.textContent = word.text;
       const g = document.createElement('span'); g.className = 'gloss';
-      g.textContent = `${word.hint} · ${word[I18N.lang] || word.en}`;
+      g.textContent = wordLine(word, true);
       b.append(k, g);
       b.addEventListener('click', () => Voice.say(word));
       ui.learnedList.appendChild(b);
@@ -910,7 +947,7 @@
       }
       S.sinceProgress += dt;
       S.wordTime += dt;
-      if (S.wordTime > ROMAJI_DELAY) revealRomaji();
+      if (S.wordTime > MEANING_DELAY) revealMeaning();
       S.sinceVoice += dt;
       if (!S.hinted && S.sinceProgress > HINT_DELAY) {
         S.hinted = true;
@@ -1413,5 +1450,5 @@
   requestAnimationFrame(frame);
 
   // Test hook (used by automated checks; harmless in play).
-  window.__kanaSlash = { S, startGame, sliceSegment, setScript };
+  window.__kanaSlash = { S, startGame, beginWord, sliceSegment, setScript };
 })();
