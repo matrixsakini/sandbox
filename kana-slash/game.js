@@ -10,6 +10,7 @@
   const SPRINT_SECONDS = 60;
   const SURVIVAL_HEARTS = 3;
   const LANTERNS = 12;          // combo needed to light every lantern
+  const ROMAJI_DELAY = 3;       // s into a word without finishing it → romaji appear on screen
   const HINT_DELAY = 5;         // s without progress → the next orb glows gold
   const REPLAY_DELAY = 6.5;     // s without progress → the word is said again
   const INTERLUDE = 1.7;        // s between words (timer paused)
@@ -240,7 +241,7 @@
     hearts: SURVIVAL_HEARTS,
     score: 0, combo: 0, maxCombo: 0,
     hits: 0, mistakes: 0, wordsDone: 0,
-    word: null, tokens: [], idx: 0, wordMistakes: 0, hinted: false,
+    word: null, tokens: [], idx: 0, wordMistakes: 0, hinted: false, showRomaji: false, wordTime: 0,
     sinceProgress: 0, sinceVoice: 0,
     orbs: [], queue: [], halves: [], parts: [], texts: [], petals: [], trail: [],
     spawnT: 0, interT: 0, endT: 0,
@@ -271,9 +272,18 @@
         ro.className = 'ro';
         ro.textContent = label(tok);
         el.appendChild(ro);
-      } else if (i === S.idx && S.mode === 'playing') {
-        el.classList.add('current');
-        if (i === shakeIdx) el.classList.add('shake');
+      } else {
+        if (i === S.idx && S.mode === 'playing') {
+          el.classList.add('current');
+          if (i === shakeIdx) el.classList.add('shake');
+        }
+        if (S.showRomaji) {
+          // Learner aid: the sound each remaining kana makes.
+          const hint = document.createElement('span');
+          hint.className = 'ro-hint';
+          hint.textContent = label(tok);
+          el.appendChild(hint);
+        }
       }
       ui.slots.appendChild(el);
     });
@@ -302,6 +312,15 @@
     }
   });
 
+  // Show the word's romaji (whole word + under each empty slot).
+  function revealRomaji() {
+    if (S.showRomaji || !S.word) return;
+    S.showRomaji = true;
+    ui.meaning.textContent = S.word.romaji;
+    ui.meaning.classList.add('show', 'romaji-hint');
+    renderSlots();
+  }
+
   function beginWord() {
     S.word = drawWord(tierFor(S.wordsDone));
     S.tokens = Kana.tokenize(S.word.kana);
@@ -309,9 +328,11 @@
     S.wordMistakes = 0;
     S.hinted = false;
     S.sinceProgress = 0;
+    S.showRomaji = false;
+    S.wordTime = 0;
     S.mode = 'playing';
     S.spawnT = 0.75;
-    ui.meaning.classList.remove('show');
+    ui.meaning.classList.remove('show', 'romaji-hint');
     renderSlots();
     sayWord();
     // Preload a few likely next words so their clips start instantly.
@@ -321,10 +342,18 @@
   // ---------- Spawning ----------
   function difficulty() {
     const d = S.wordsDone;
+    if (gameMode === 'sprint') {
+      // Gentler pacing: floatier orbs, calmer waves, fewer decoys.
+      return {
+        decoys: Math.min(1 + Math.floor(d / 4), 3),
+        interval: lerp(1.9, 1.15, clamp(d / 18, 0, 1)),
+        gravity: 0.75,
+      };
+    }
     return {
       decoys: Math.min(1 + Math.floor(d / 3), 4),
       interval: lerp(1.6, 0.9, clamp(d / 16, 0, 1)),
-      gravity: gameMode === 'survival' ? 1 + Math.min(d, 24) * 0.014 : 1,
+      gravity: 1 + Math.min(d, 24) * 0.014,
     };
   }
 
@@ -451,6 +480,7 @@
     S.hinted = true;
     S.orbs.forEach((x) => { if (x.tok === S.tokens[S.idx]) x.hint = true; });
 
+    revealRomaji();
     const early = S.tokens.indexOf(o.tok, S.idx) > S.idx;
     addText(o.x, o.y - 8, o.tok + ' ✕', '#ff6b6b', 30, true);
     addText(o.x, o.y + 24, early ? I18N.t('wrongOrder') : label(o.tok), '#ffb0a0', 15);
@@ -484,6 +514,7 @@
     renderSlots();
     const gloss = S.word[I18N.lang] || S.word.en;
     ui.meaning.textContent = `${S.word.romaji} · ${gloss}`;
+    ui.meaning.classList.remove('romaji-hint');
     ui.meaning.classList.add('show');
     showBanner(S.word.kana, perfect ? I18N.t('perfect').replace('{n}', bonus) : '+' + bonus);
     sfxWord(perfect);
@@ -730,6 +761,8 @@
         }
       }
       S.sinceProgress += dt;
+      S.wordTime += dt;
+      if (S.wordTime > ROMAJI_DELAY) revealRomaji();
       S.sinceVoice += dt;
       if (!S.hinted && S.sinceProgress > HINT_DELAY) {
         S.hinted = true;
