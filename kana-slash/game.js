@@ -494,13 +494,13 @@
       return {
         decoys: Math.min(1 + extra + Math.floor(d / 4), 3 + extra),
         interval: lerp(1.9, 1.15, clamp(d / 18, 0, 1)),
-        gravity: 0.75,
+        gravity: 0.6,
       };
     }
     return {
       decoys: Math.min(1 + extra + Math.floor(d / 3), 4 + extra),
       interval: lerp(1.6, 0.9, clamp(d / 16, 0, 1)),
-      gravity: 1 + Math.min(d, 24) * 0.014,
+      gravity: 0.85 + Math.min(d, 24) * 0.012,
     };
   }
 

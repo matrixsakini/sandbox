@@ -142,7 +142,13 @@ html, body {
   justify-content: center;
   background: radial-gradient(ellipse at 50% 40%, rgba(40, 14, 40, 0.55), rgba(6, 3, 14, 0.9));
   z-index: 10;
+  /* The whole overlay scrolls (scrollbar at the window edge, not beside the
+     panel); auto margins centre the panel while it fits. */
+  align-items: flex-start;
+  overflow-y: auto;
 }
+
+.overlay > .panel { margin: auto; }
 
 .panel {
   text-align: center;
@@ -628,7 +634,6 @@ button:hover {
 
 .link-btn:hover { box-shadow: none; opacity: 1; }
 
-#end .panel { max-height: 100vh; overflow-y: auto; }
 
 @media (max-width: 520px) {
   .slot { min-width: 36px; height: 44px; font-size: 22px; padding: 0 4px; }
