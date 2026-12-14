@@ -1,0 +1,379 @@
+[
+  {
+    "id": "nc-1",
+    "topic": "north-carolina",
+    "text": "What is the capital of North Carolina?",
+    "options": [
+      "Greensboro",
+      "Raleigh",
+      "Durham",
+      "Charlotte"
+    ],
+    "correctIndex": 1,
+    "difficulty": "EASY"
+  },
+  {
+    "id": "nc-2",
+    "topic": "north-carolina",
+    "text": "What is North Carolina's largest city?",
+    "options": [
+      "Charlotte",
+      "Raleigh",
+      "Greensboro",
+      "Durham"
+    ],
+    "correctIndex": 0,
+    "difficulty": "EASY"
+  },
+  {
+    "id": "nc-3",
+    "topic": "north-carolina",
+    "text": "What is North Carolina's best-known nickname?",
+    "options": [
+      "The Volunteer State",
+      "The Tar Heel State",
+      "The Palmetto State",
+      "The Old Dominion"
+    ],
+    "correctIndex": 1,
+    "difficulty": "EASY"
+  },
+  {
+    "id": "nc-4",
+    "topic": "north-carolina",
+    "text": "Near which Outer Banks town did the Wright brothers make the first powered flight in 1903?",
+    "options": [
+      "Asheville",
+      "Boone",
+      "Wilmington",
+      "Kitty Hawk"
+    ],
+    "correctIndex": 3,
+    "difficulty": "EASY"
+  },
+  {
+    "id": "nc-5",
+    "topic": "north-carolina",
+    "text": "Which national park does North Carolina share with Tennessee?",
+    "options": [
+      "Congaree National Park",
+      "Great Smoky Mountains National Park",
+      "Shenandoah National Park",
+      "Mammoth Cave National Park"
+    ],
+    "correctIndex": 1,
+    "difficulty": "EASY"
+  },
+  {
+    "id": "nc-6",
+    "topic": "north-carolina",
+    "text": "In which city is the Biltmore Estate, America's largest privately owned house?",
+    "options": [
+      "Charlotte",
+      "Wilmington",
+      "Asheville",
+      "Winston-Salem"
+    ],
+    "correctIndex": 2,
+    "difficulty": "EASY"
+  },
+  {
+    "id": "nc-7",
+    "topic": "north-carolina",
+    "text": "Which NFL team plays in Charlotte?",
+    "options": [
+      "Carolina Hurricanes",
+      "Atlanta Falcons",
+      "Charlotte Hornets",
+      "Carolina Panthers"
+    ],
+    "correctIndex": 3,
+    "difficulty": "EASY"
+  },
+  {
+    "id": "nc-8",
+    "topic": "north-carolina",
+    "text": "Michael Jordan played college basketball for which North Carolina university?",
+    "options": [
+      "Duke",
+      "Wake Forest",
+      "UNC Chapel Hill",
+      "NC State"
+    ],
+    "correctIndex": 2,
+    "difficulty": "EASY"
+  },
+  {
+    "id": "nc-9",
+    "topic": "north-carolina",
+    "text": "Which mountain range runs through western North Carolina?",
+    "options": [
+      "The Cascades",
+      "The Rocky Mountains",
+      "The Appalachian Mountains",
+      "The Ozarks"
+    ],
+    "correctIndex": 2,
+    "difficulty": "EASY"
+  },
+  {
+    "id": "nc-10",
+    "topic": "north-carolina",
+    "text": "Mount Mitchell, in North Carolina, holds what distinction?",
+    "options": [
+      "Tallest sand dune on the East Coast",
+      "Lowest point in the Appalachians",
+      "Highest peak east of the Mississippi River",
+      "Oldest volcano in North America"
+    ],
+    "correctIndex": 2,
+    "difficulty": "MEDIUM"
+  },
+  {
+    "id": "nc-11",
+    "topic": "north-carolina",
+    "text": "The Research Triangle is anchored by Raleigh, Durham and which town?",
+    "options": [
+      "Cary",
+      "Chapel Hill",
+      "Greensboro",
+      "Fayetteville"
+    ],
+    "correctIndex": 1,
+    "difficulty": "MEDIUM"
+  },
+  {
+    "id": "nc-12",
+    "topic": "north-carolina",
+    "text": "The dangerous waters off the Outer Banks are nicknamed what?",
+    "options": [
+      "The Shipwreck Coast",
+      "The Stormy Straits",
+      "The Devil's Triangle",
+      "The Graveyard of the Atlantic"
+    ],
+    "correctIndex": 3,
+    "difficulty": "MEDIUM"
+  },
+  {
+    "id": "nc-13",
+    "topic": "north-carolina",
+    "text": "Pepsi-Cola was invented in which North Carolina town?",
+    "options": [
+      "Durham",
+      "Salisbury",
+      "New Bern",
+      "Wilmington"
+    ],
+    "correctIndex": 2,
+    "difficulty": "MEDIUM"
+  },
+  {
+    "id": "nc-14",
+    "topic": "north-carolina",
+    "text": "Where was the \"Lost Colony\" of 1587 established?",
+    "options": [
+      "Roanoke Island",
+      "Jamestown",
+      "Ocracoke Island",
+      "Cape Fear"
+    ],
+    "correctIndex": 0,
+    "difficulty": "MEDIUM"
+  },
+  {
+    "id": "nc-15",
+    "topic": "north-carolina",
+    "text": "The 1960 Greensboro sit-ins took place at which store's lunch counter?",
+    "options": [
+      "Kresge's",
+      "Sears",
+      "Belk",
+      "Woolworth's"
+    ],
+    "correctIndex": 3,
+    "difficulty": "MEDIUM"
+  },
+  {
+    "id": "nc-16",
+    "topic": "north-carolina",
+    "text": "Krispy Kreme Doughnuts was founded in which North Carolina city in 1937?",
+    "options": [
+      "Charlotte",
+      "Raleigh",
+      "Winston-Salem",
+      "High Point"
+    ],
+    "correctIndex": 2,
+    "difficulty": "MEDIUM"
+  },
+  {
+    "id": "nc-17",
+    "topic": "north-carolina",
+    "text": "North Carolina leads the U.S. in producing which crop?",
+    "options": [
+      "Cotton",
+      "Peanuts",
+      "Sweet potatoes",
+      "Corn"
+    ],
+    "correctIndex": 2,
+    "difficulty": "MEDIUM"
+  },
+  {
+    "id": "nc-18",
+    "topic": "north-carolina",
+    "text": "Traditional eastern North Carolina barbecue sauce is based on what?",
+    "options": [
+      "Mayonnaise",
+      "Vinegar and pepper",
+      "Mustard",
+      "Thick tomato and molasses"
+    ],
+    "correctIndex": 1,
+    "difficulty": "MEDIUM"
+  },
+  {
+    "id": "nc-19",
+    "topic": "north-carolina",
+    "text": "The Blue Ridge Parkway links Great Smoky Mountains National Park to which other park?",
+    "options": [
+      "Congaree National Park",
+      "Mammoth Cave National Park",
+      "Shenandoah National Park",
+      "Acadia National Park"
+    ],
+    "correctIndex": 2,
+    "difficulty": "MEDIUM"
+  },
+  {
+    "id": "nc-20",
+    "topic": "north-carolina",
+    "text": "Which of these states does NOT border North Carolina?",
+    "options": [
+      "Kentucky",
+      "Virginia",
+      "Georgia",
+      "Tennessee"
+    ],
+    "correctIndex": 0,
+    "difficulty": "MEDIUM"
+  },
+  {
+    "id": "nc-21",
+    "topic": "north-carolina",
+    "text": "The NASCAR Hall of Fame is located in which city?",
+    "options": [
+      "Greensboro",
+      "Durham",
+      "Raleigh",
+      "Charlotte"
+    ],
+    "correctIndex": 3,
+    "difficulty": "MEDIUM"
+  },
+  {
+    "id": "nc-22",
+    "topic": "north-carolina",
+    "text": "What is North Carolina's state bird?",
+    "options": [
+      "Carolina wren",
+      "Northern cardinal",
+      "Blue jay",
+      "Mockingbird"
+    ],
+    "correctIndex": 1,
+    "difficulty": "MEDIUM"
+  },
+  {
+    "id": "nc-23",
+    "topic": "north-carolina",
+    "text": "North Carolina's motto \"Esse quam videri\" means what?",
+    "options": [
+      "Strength through unity",
+      "Liberty and union",
+      "Thus always to tyrants",
+      "To be, rather than to seem"
+    ],
+    "correctIndex": 3,
+    "difficulty": "HARD"
+  },
+  {
+    "id": "nc-24",
+    "topic": "north-carolina",
+    "text": "What is North Carolina's official state dog?",
+    "options": [
+      "Labrador Retriever",
+      "Bluetick Coonhound",
+      "Plott Hound",
+      "Boykin Spaniel"
+    ],
+    "correctIndex": 2,
+    "difficulty": "HARD"
+  },
+  {
+    "id": "nc-25",
+    "topic": "north-carolina",
+    "text": "How many counties does North Carolina have?",
+    "options": [
+      "100",
+      "75",
+      "120",
+      "58"
+    ],
+    "correctIndex": 0,
+    "difficulty": "HARD"
+  },
+  {
+    "id": "nc-26",
+    "topic": "north-carolina",
+    "text": "Which ship of the pirate Blackbeard was found wrecked near Beaufort Inlet?",
+    "options": [
+      "Whydah Gally",
+      "Adventure Galley",
+      "Fancy",
+      "Queen Anne's Revenge"
+    ],
+    "correctIndex": 3,
+    "difficulty": "HARD"
+  },
+  {
+    "id": "nc-27",
+    "topic": "north-carolina",
+    "text": "Which tall brick lighthouse was moved inland about 2,900 feet in 1999?",
+    "options": [
+      "Currituck Beach Lighthouse",
+      "Cape Lookout Lighthouse",
+      "Bodie Island Lighthouse",
+      "Cape Hatteras Lighthouse"
+    ],
+    "correctIndex": 3,
+    "difficulty": "HARD"
+  },
+  {
+    "id": "nc-28",
+    "topic": "north-carolina",
+    "text": "The Venus flytrap grows natively only in the Carolinas, mostly around which North Carolina city?",
+    "options": [
+      "Greenville",
+      "Asheville",
+      "Wilmington",
+      "Charlotte"
+    ],
+    "correctIndex": 2,
+    "difficulty": "HARD"
+  },
+  {
+    "id": "nc-29",
+    "topic": "north-carolina",
+    "text": "North Carolina was the how-manyth state to ratify the U.S. Constitution, in 1789?",
+    "options": [
+      "1st",
+      "8th",
+      "13th",
+      "12th"
+    ],
+    "correctIndex": 3,
+    "difficulty": "HARD"
+  }
+]

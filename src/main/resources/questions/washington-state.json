@@ -1,0 +1,392 @@
+[
+  {
+    "id": "wa-1",
+    "topic": "washington-state",
+    "text": "What is the capital of Washington State?",
+    "options": [
+      "Tacoma",
+      "Seattle",
+      "Spokane",
+      "Olympia"
+    ],
+    "correctIndex": 3,
+    "difficulty": "EASY"
+  },
+  {
+    "id": "wa-2",
+    "topic": "washington-state",
+    "text": "What is Washington's largest city?",
+    "options": [
+      "Vancouver",
+      "Seattle",
+      "Spokane",
+      "Tacoma"
+    ],
+    "correctIndex": 1,
+    "difficulty": "EASY"
+  },
+  {
+    "id": "wa-3",
+    "topic": "washington-state",
+    "text": "What is Washington's nickname?",
+    "options": [
+      "The Beaver State",
+      "The Evergreen State",
+      "The Gem State",
+      "The Pacific State"
+    ],
+    "correctIndex": 1,
+    "difficulty": "EASY"
+  },
+  {
+    "id": "wa-4",
+    "topic": "washington-state",
+    "text": "Washington is the only U.S. state named after what?",
+    "options": [
+      "A Native American tribe",
+      "A river",
+      "A U.S. president",
+      "A British king"
+    ],
+    "correctIndex": 2,
+    "difficulty": "EASY"
+  },
+  {
+    "id": "wa-5",
+    "topic": "washington-state",
+    "text": "Which Washington volcano erupted catastrophically in 1980?",
+    "options": [
+      "Mount Rainier",
+      "Mount St. Helens",
+      "Mount Baker",
+      "Mount Adams"
+    ],
+    "correctIndex": 1,
+    "difficulty": "EASY"
+  },
+  {
+    "id": "wa-6",
+    "topic": "washington-state",
+    "text": "What is the highest peak in Washington?",
+    "options": [
+      "Mount Rainier",
+      "Mount Olympus",
+      "Mount Baker",
+      "Mount St. Helens"
+    ],
+    "correctIndex": 0,
+    "difficulty": "EASY"
+  },
+  {
+    "id": "wa-7",
+    "topic": "washington-state",
+    "text": "Washington leads the U.S. in producing which fruit?",
+    "options": [
+      "Apples",
+      "Strawberries",
+      "Peaches",
+      "Oranges"
+    ],
+    "correctIndex": 0,
+    "difficulty": "EASY"
+  },
+  {
+    "id": "wa-8",
+    "topic": "washington-state",
+    "text": "Which state borders Washington to the south?",
+    "options": [
+      "Idaho",
+      "California",
+      "Montana",
+      "Oregon"
+    ],
+    "correctIndex": 3,
+    "difficulty": "EASY"
+  },
+  {
+    "id": "wa-9",
+    "topic": "washington-state",
+    "text": "Which Canadian province borders Washington to the north?",
+    "options": [
+      "Yukon",
+      "Manitoba",
+      "British Columbia",
+      "Alberta"
+    ],
+    "correctIndex": 2,
+    "difficulty": "EASY"
+  },
+  {
+    "id": "wa-10",
+    "topic": "washington-state",
+    "text": "What is the name of Seattle's NFL team?",
+    "options": [
+      "Seattle Kraken",
+      "Seattle Mariners",
+      "Seattle Sounders",
+      "Seattle Seahawks"
+    ],
+    "correctIndex": 3,
+    "difficulty": "EASY"
+  },
+  {
+    "id": "wa-11",
+    "topic": "washington-state",
+    "text": "Which grunge band, led by Kurt Cobain, came out of Washington?",
+    "options": [
+      "Green Day",
+      "Nirvana",
+      "Foo Fighters",
+      "Pearl Jam"
+    ],
+    "correctIndex": 1,
+    "difficulty": "EASY"
+  },
+  {
+    "id": "wa-12",
+    "topic": "washington-state",
+    "text": "Seattle sits on which body of water?",
+    "options": [
+      "Lake Tahoe",
+      "Puget Sound",
+      "Monterey Bay",
+      "Chesapeake Bay"
+    ],
+    "correctIndex": 1,
+    "difficulty": "EASY"
+  },
+  {
+    "id": "wa-13",
+    "topic": "washington-state",
+    "text": "Seattle's popular nickname is what?",
+    "options": [
+      "The Mile High City",
+      "The Windy City",
+      "The Rose City",
+      "The Emerald City"
+    ],
+    "correctIndex": 3,
+    "difficulty": "EASY"
+  },
+  {
+    "id": "wa-14",
+    "topic": "washington-state",
+    "text": "The Space Needle was built for what event?",
+    "options": [
+      "The 1976 Bicentennial",
+      "The 1962 World's Fair",
+      "The 1984 Olympics",
+      "The 1909 Alaska-Yukon Exposition"
+    ],
+    "correctIndex": 1,
+    "difficulty": "MEDIUM"
+  },
+  {
+    "id": "wa-15",
+    "topic": "washington-state",
+    "text": "Microsoft's headquarters is in which Washington city?",
+    "options": [
+      "Bellevue",
+      "Redmond",
+      "Kirkland",
+      "Seattle"
+    ],
+    "correctIndex": 1,
+    "difficulty": "MEDIUM"
+  },
+  {
+    "id": "wa-16",
+    "topic": "washington-state",
+    "text": "The first Starbucks opened in 1971 near which Seattle landmark?",
+    "options": [
+      "Pioneer Square",
+      "The Space Needle",
+      "Lake Union",
+      "Pike Place Market"
+    ],
+    "correctIndex": 3,
+    "difficulty": "MEDIUM"
+  },
+  {
+    "id": "wa-17",
+    "topic": "washington-state",
+    "text": "Which aerospace company was founded in Seattle in 1916?",
+    "options": [
+      "McDonnell Douglas",
+      "Boeing",
+      "Northrop",
+      "Lockheed"
+    ],
+    "correctIndex": 1,
+    "difficulty": "MEDIUM"
+  },
+  {
+    "id": "wa-18",
+    "topic": "washington-state",
+    "text": "The Grand Coulee Dam is on which river?",
+    "options": [
+      "Columbia River",
+      "Spokane River",
+      "Snake River",
+      "Yakima River"
+    ],
+    "correctIndex": 0,
+    "difficulty": "MEDIUM"
+  },
+  {
+    "id": "wa-19",
+    "topic": "washington-state",
+    "text": "The Hoh Rain Forest is part of which national park?",
+    "options": [
+      "North Cascades National Park",
+      "Olympic National Park",
+      "Redwood National Park",
+      "Mount Rainier National Park"
+    ],
+    "correctIndex": 1,
+    "difficulty": "MEDIUM"
+  },
+  {
+    "id": "wa-20",
+    "topic": "washington-state",
+    "text": "Which NHL team began play in Seattle in 2021?",
+    "options": [
+      "Seattle Totems",
+      "Seattle Kraken",
+      "Seattle Metropolitans",
+      "Seattle Thunderbirds"
+    ],
+    "correctIndex": 1,
+    "difficulty": "MEDIUM"
+  },
+  {
+    "id": "wa-21",
+    "topic": "washington-state",
+    "text": "Walla Walla is famous for which sweet vegetable?",
+    "options": [
+      "Carrots",
+      "Corn",
+      "Onions",
+      "Peppers"
+    ],
+    "correctIndex": 2,
+    "difficulty": "MEDIUM"
+  },
+  {
+    "id": "wa-22",
+    "topic": "washington-state",
+    "text": "Guitar legend Jimi Hendrix was born in which city?",
+    "options": [
+      "Memphis",
+      "Los Angeles",
+      "Seattle",
+      "Chicago"
+    ],
+    "correctIndex": 2,
+    "difficulty": "MEDIUM"
+  },
+  {
+    "id": "wa-23",
+    "topic": "washington-state",
+    "text": "The Yakima Valley grows most of America's supply of which beer ingredient?",
+    "options": [
+      "Barley",
+      "Rice",
+      "Wheat",
+      "Hops"
+    ],
+    "correctIndex": 3,
+    "difficulty": "MEDIUM"
+  },
+  {
+    "id": "wa-24",
+    "topic": "washington-state",
+    "text": "Washington runs the largest ___ system in the United States.",
+    "options": [
+      "Canal",
+      "Ferry",
+      "Subway",
+      "Monorail"
+    ],
+    "correctIndex": 1,
+    "difficulty": "MEDIUM"
+  },
+  {
+    "id": "wa-25",
+    "topic": "washington-state",
+    "text": "Lewis and Clark reached the Pacific near the mouth of which river?",
+    "options": [
+      "Willamette River",
+      "Missouri River",
+      "Snake River",
+      "Columbia River"
+    ],
+    "correctIndex": 3,
+    "difficulty": "MEDIUM"
+  },
+  {
+    "id": "wa-26",
+    "topic": "washington-state",
+    "text": "The San Juan Islands are especially famous for watching which animal?",
+    "options": [
+      "Manatees",
+      "Orcas",
+      "Sea turtles",
+      "Polar bears"
+    ],
+    "correctIndex": 1,
+    "difficulty": "MEDIUM"
+  },
+  {
+    "id": "wa-27",
+    "topic": "washington-state",
+    "text": "Which kind of tax does Washington NOT levy on wages?",
+    "options": [
+      "A state personal income tax",
+      "A property tax",
+      "A gas tax",
+      "A sales tax"
+    ],
+    "correctIndex": 0,
+    "difficulty": "MEDIUM"
+  },
+  {
+    "id": "wa-28",
+    "topic": "washington-state",
+    "text": "Washington was admitted to the Union in 1889 as which state number?",
+    "options": [
+      "38th",
+      "42nd",
+      "50th",
+      "45th"
+    ],
+    "correctIndex": 1,
+    "difficulty": "HARD"
+  },
+  {
+    "id": "wa-29",
+    "topic": "washington-state",
+    "text": "Grand Coulee Dam is the largest what in the United States?",
+    "options": [
+      "Arch dam",
+      "Reservoir by volume",
+      "Earth-fill dam",
+      "Electric power-producing facility"
+    ],
+    "correctIndex": 3,
+    "difficulty": "HARD"
+  },
+  {
+    "id": "wa-30",
+    "topic": "washington-state",
+    "text": "Which Washington cape is the westernmost point of the contiguous United States?",
+    "options": [
+      "Cape Disappointment",
+      "Cape Flattery",
+      "Cape Alava",
+      "Point Arena"
+    ],
+    "correctIndex": 2,
+    "difficulty": "HARD"
+  }
+]

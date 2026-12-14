@@ -1,0 +1,483 @@
+[
+  {
+    "id": "ss-1",
+    "topic": "state-showdown",
+    "text": "Of NC, VA, CO and WA, which has the most people?",
+    "options": [
+      "North Carolina",
+      "Virginia",
+      "Colorado",
+      "Washington"
+    ],
+    "correctIndex": 0,
+    "difficulty": "EASY"
+  },
+  {
+    "id": "ss-2",
+    "topic": "state-showdown",
+    "text": "Of NC, VA, CO and WA, which has the fewest people?",
+    "options": [
+      "Colorado",
+      "North Carolina",
+      "Washington",
+      "Virginia"
+    ],
+    "correctIndex": 0,
+    "difficulty": "EASY"
+  },
+  {
+    "id": "ss-3",
+    "topic": "state-showdown",
+    "text": "Of NC, VA, CO and WA, which is largest by area?",
+    "options": [
+      "North Carolina",
+      "Washington",
+      "Colorado",
+      "Virginia"
+    ],
+    "correctIndex": 2,
+    "difficulty": "EASY"
+  },
+  {
+    "id": "ss-4",
+    "topic": "state-showdown",
+    "text": "Of NC, VA, CO and WA, which is smallest by area?",
+    "options": [
+      "Virginia",
+      "North Carolina",
+      "Washington",
+      "Colorado"
+    ],
+    "correctIndex": 0,
+    "difficulty": "MEDIUM"
+  },
+  {
+    "id": "ss-5",
+    "topic": "state-showdown",
+    "text": "Of NC, VA, CO and WA, which is the only landlocked state?",
+    "options": [
+      "Washington",
+      "North Carolina",
+      "Colorado",
+      "Virginia"
+    ],
+    "correctIndex": 2,
+    "difficulty": "EASY"
+  },
+  {
+    "id": "ss-6",
+    "topic": "state-showdown",
+    "text": "Of NC, VA, CO and WA, which has a Pacific coastline?",
+    "options": [
+      "Colorado",
+      "Virginia",
+      "Washington",
+      "North Carolina"
+    ],
+    "correctIndex": 2,
+    "difficulty": "EASY"
+  },
+  {
+    "id": "ss-7",
+    "topic": "state-showdown",
+    "text": "Of NC, VA, CO and WA, which has the highest peak?",
+    "options": [
+      "Colorado",
+      "Virginia",
+      "Washington",
+      "North Carolina"
+    ],
+    "correctIndex": 0,
+    "difficulty": "EASY"
+  },
+  {
+    "id": "ss-8",
+    "topic": "state-showdown",
+    "text": "Of NC, VA, CO and WA, which has the lowest highest point?",
+    "options": [
+      "Virginia",
+      "Washington",
+      "North Carolina",
+      "Colorado"
+    ],
+    "correctIndex": 0,
+    "difficulty": "MEDIUM"
+  },
+  {
+    "id": "ss-9",
+    "topic": "state-showdown",
+    "text": "Of NC, VA, CO and WA, which became a state first?",
+    "options": [
+      "North Carolina",
+      "Colorado",
+      "Virginia",
+      "Washington"
+    ],
+    "correctIndex": 2,
+    "difficulty": "MEDIUM"
+  },
+  {
+    "id": "ss-10",
+    "topic": "state-showdown",
+    "text": "Of NC, VA, CO and WA, which became a state most recently?",
+    "options": [
+      "Washington",
+      "Virginia",
+      "North Carolina",
+      "Colorado"
+    ],
+    "correctIndex": 0,
+    "difficulty": "EASY"
+  },
+  {
+    "id": "ss-11",
+    "topic": "state-showdown",
+    "text": "Of NC, VA, CO and WA, which has the most counties?",
+    "options": [
+      "North Carolina",
+      "Colorado",
+      "Virginia",
+      "Washington"
+    ],
+    "correctIndex": 0,
+    "difficulty": "MEDIUM"
+  },
+  {
+    "id": "ss-12",
+    "topic": "state-showdown",
+    "text": "Of NC, VA, CO and WA, which has the fewest counties?",
+    "options": [
+      "Washington",
+      "North Carolina",
+      "Virginia",
+      "Colorado"
+    ],
+    "correctIndex": 0,
+    "difficulty": "HARD"
+  },
+  {
+    "id": "ss-13",
+    "topic": "state-showdown",
+    "text": "Of NC, VA, CO and WA, which is the birthplace of the most U.S. presidents?",
+    "options": [
+      "Virginia",
+      "Washington",
+      "North Carolina",
+      "Colorado"
+    ],
+    "correctIndex": 0,
+    "difficulty": "EASY"
+  },
+  {
+    "id": "ss-14",
+    "topic": "state-showdown",
+    "text": "Of NC, VA, CO and WA, which has the most populous largest city?",
+    "options": [
+      "North Carolina",
+      "Virginia",
+      "Colorado",
+      "Washington"
+    ],
+    "correctIndex": 0,
+    "difficulty": "MEDIUM"
+  },
+  {
+    "id": "ss-15",
+    "topic": "state-showdown",
+    "text": "Of NC, VA, CO and WA, whose largest city is the smallest?",
+    "options": [
+      "North Carolina",
+      "Colorado",
+      "Virginia",
+      "Washington"
+    ],
+    "correctIndex": 2,
+    "difficulty": "HARD"
+  },
+  {
+    "id": "ss-16",
+    "topic": "state-showdown",
+    "text": "Of NC, VA, CO and WA, which has the most populous capital city?",
+    "options": [
+      "North Carolina",
+      "Colorado",
+      "Washington",
+      "Virginia"
+    ],
+    "correctIndex": 1,
+    "difficulty": "MEDIUM"
+  },
+  {
+    "id": "ss-17",
+    "topic": "state-showdown",
+    "text": "Of NC, VA, CO and WA, which has the least populous capital city?",
+    "options": [
+      "Virginia",
+      "Washington",
+      "Colorado",
+      "North Carolina"
+    ],
+    "correctIndex": 1,
+    "difficulty": "MEDIUM"
+  },
+  {
+    "id": "ss-18",
+    "topic": "state-showdown",
+    "text": "Of NC, VA, CO and WA, which is the only one whose capital is also its largest city?",
+    "options": [
+      "Washington",
+      "Virginia",
+      "North Carolina",
+      "Colorado"
+    ],
+    "correctIndex": 3,
+    "difficulty": "MEDIUM"
+  },
+  {
+    "id": "ss-19",
+    "topic": "state-showdown",
+    "text": "Of NC, VA, CO and WA, which has the highest-elevation capital?",
+    "options": [
+      "Virginia",
+      "Washington",
+      "Colorado",
+      "North Carolina"
+    ],
+    "correctIndex": 2,
+    "difficulty": "EASY"
+  },
+  {
+    "id": "ss-20",
+    "topic": "state-showdown",
+    "text": "Of NC, VA, CO and WA, which has the most electoral votes (2024)?",
+    "options": [
+      "North Carolina",
+      "Virginia",
+      "Colorado",
+      "Washington"
+    ],
+    "correctIndex": 0,
+    "difficulty": "MEDIUM"
+  },
+  {
+    "id": "ss-21",
+    "topic": "state-showdown",
+    "text": "Of NC, VA, CO and WA, which has the fewest electoral votes (2024)?",
+    "options": [
+      "Colorado",
+      "Washington",
+      "Virginia",
+      "North Carolina"
+    ],
+    "correctIndex": 0,
+    "difficulty": "MEDIUM"
+  },
+  {
+    "id": "ss-22",
+    "topic": "state-showdown",
+    "text": "Of NC, VA, CO and WA, which has the most national parks?",
+    "options": [
+      "North Carolina",
+      "Colorado",
+      "Washington",
+      "Virginia"
+    ],
+    "correctIndex": 1,
+    "difficulty": "MEDIUM"
+  },
+  {
+    "id": "ss-23",
+    "topic": "state-showdown",
+    "text": "Of NC, VA, CO and WA, which has the most major-league (NFL/NBA/MLB/NHL) teams?",
+    "options": [
+      "North Carolina",
+      "Washington",
+      "Virginia",
+      "Colorado"
+    ],
+    "correctIndex": 3,
+    "difficulty": "MEDIUM"
+  },
+  {
+    "id": "ss-24",
+    "topic": "state-showdown",
+    "text": "Of NC, VA, CO and WA, which has no NFL, NBA, MLB or NHL team?",
+    "options": [
+      "North Carolina",
+      "Washington",
+      "Virginia",
+      "Colorado"
+    ],
+    "correctIndex": 2,
+    "difficulty": "MEDIUM"
+  },
+  {
+    "id": "ss-25",
+    "topic": "state-showdown",
+    "text": "Of NC, VA, CO and WA, which has the longest Atlantic coastline?",
+    "options": [
+      "Colorado",
+      "Virginia",
+      "North Carolina",
+      "Washington"
+    ],
+    "correctIndex": 2,
+    "difficulty": "MEDIUM"
+  },
+  {
+    "id": "ss-26",
+    "topic": "state-showdown",
+    "text": "Of NC, VA, CO and WA, which is the farthest north?",
+    "options": [
+      "Colorado",
+      "Virginia",
+      "Washington",
+      "North Carolina"
+    ],
+    "correctIndex": 2,
+    "difficulty": "EASY"
+  },
+  {
+    "id": "ss-27",
+    "topic": "state-showdown",
+    "text": "Of NC, VA, CO and WA, which reaches the farthest south?",
+    "options": [
+      "North Carolina",
+      "Washington",
+      "Colorado",
+      "Virginia"
+    ],
+    "correctIndex": 0,
+    "difficulty": "HARD"
+  },
+  {
+    "id": "ss-28",
+    "topic": "state-showdown",
+    "text": "Of NC, VA, CO and WA, which is in the Pacific time zone?",
+    "options": [
+      "North Carolina",
+      "Colorado",
+      "Washington",
+      "Virginia"
+    ],
+    "correctIndex": 2,
+    "difficulty": "EASY"
+  },
+  {
+    "id": "ss-29",
+    "topic": "state-showdown",
+    "text": "Of NC, VA, CO and WA, which has no state personal income tax on wages?",
+    "options": [
+      "Washington",
+      "North Carolina",
+      "Colorado",
+      "Virginia"
+    ],
+    "correctIndex": 0,
+    "difficulty": "MEDIUM"
+  },
+  {
+    "id": "ss-30",
+    "topic": "state-showdown",
+    "text": "Of NC, VA, CO and WA, which has the most active volcanoes?",
+    "options": [
+      "North Carolina",
+      "Washington",
+      "Virginia",
+      "Colorado"
+    ],
+    "correctIndex": 1,
+    "difficulty": "MEDIUM"
+  },
+  {
+    "id": "ss-31",
+    "topic": "state-showdown",
+    "text": "Of NC, VA, CO and WA, which is home to the oldest college (founded 1693)?",
+    "options": [
+      "Virginia",
+      "Washington",
+      "North Carolina",
+      "Colorado"
+    ],
+    "correctIndex": 0,
+    "difficulty": "HARD"
+  },
+  {
+    "id": "ss-32",
+    "topic": "state-showdown",
+    "text": "Of NC, VA, CO and WA, which has the lowest mean (average) elevation?",
+    "options": [
+      "Colorado",
+      "Washington",
+      "North Carolina",
+      "Virginia"
+    ],
+    "correctIndex": 2,
+    "difficulty": "HARD"
+  },
+  {
+    "id": "ss-33",
+    "topic": "state-showdown",
+    "text": "Of NC, VA, CO and WA, which grew the slowest in percentage terms from 2010 to 2020?",
+    "options": [
+      "North Carolina",
+      "Colorado",
+      "Washington",
+      "Virginia"
+    ],
+    "correctIndex": 3,
+    "difficulty": "HARD"
+  },
+  {
+    "id": "ss-34",
+    "topic": "state-showdown",
+    "text": "Besides Colorado, which of these four has a peak over 14,000 feet?",
+    "options": [
+      "North Carolina",
+      "Virginia",
+      "Colorado",
+      "Washington"
+    ],
+    "correctIndex": 3,
+    "difficulty": "HARD"
+  },
+  {
+    "id": "ss-35",
+    "topic": "state-showdown",
+    "text": "Which two of NC, VA, CO and WA share a border?",
+    "options": [
+      "North Carolina and Washington",
+      "North Carolina and Virginia",
+      "Virginia and Colorado",
+      "Colorado and Washington"
+    ],
+    "correctIndex": 1,
+    "difficulty": "EASY"
+  },
+  {
+    "id": "ss-36",
+    "topic": "state-showdown",
+    "text": "Which two of NC, VA, CO and WA were among the original 13 colonies?",
+    "options": [
+      "North Carolina and Virginia",
+      "Virginia and Colorado",
+      "North Carolina and Washington",
+      "Colorado and Washington"
+    ],
+    "correctIndex": 0,
+    "difficulty": "MEDIUM"
+  },
+  {
+    "id": "ss-37",
+    "topic": "state-showdown",
+    "text": "Which two of NC, VA, CO and WA share the northern cardinal as their state bird?",
+    "options": [
+      "North Carolina and Colorado",
+      "Virginia and Washington",
+      "North Carolina and Virginia",
+      "Colorado and Washington"
+    ],
+    "correctIndex": 2,
+    "difficulty": "MEDIUM"
+  }
+]

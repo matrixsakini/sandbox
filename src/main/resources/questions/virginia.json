@@ -1,0 +1,405 @@
+[
+  {
+    "id": "va-1",
+    "topic": "virginia",
+    "text": "What is the capital of Virginia?",
+    "options": [
+      "Virginia Beach",
+      "Arlington",
+      "Richmond",
+      "Norfolk"
+    ],
+    "correctIndex": 2,
+    "difficulty": "EASY"
+  },
+  {
+    "id": "va-2",
+    "topic": "virginia",
+    "text": "What is Virginia's best-known nickname?",
+    "options": [
+      "The Bay State",
+      "The Keystone State",
+      "The Old Dominion",
+      "The Tar Heel State"
+    ],
+    "correctIndex": 2,
+    "difficulty": "EASY"
+  },
+  {
+    "id": "va-3",
+    "topic": "virginia",
+    "text": "What was the first permanent English settlement in America, founded in Virginia in 1607?",
+    "options": [
+      "Roanoke",
+      "St. Augustine",
+      "Plymouth",
+      "Jamestown"
+    ],
+    "correctIndex": 3,
+    "difficulty": "EASY"
+  },
+  {
+    "id": "va-4",
+    "topic": "virginia",
+    "text": "Mount Vernon was the home of which president?",
+    "options": [
+      "Thomas Jefferson",
+      "James Madison",
+      "John Adams",
+      "George Washington"
+    ],
+    "correctIndex": 3,
+    "difficulty": "EASY"
+  },
+  {
+    "id": "va-5",
+    "topic": "virginia",
+    "text": "Monticello was the home of which president?",
+    "options": [
+      "James Monroe",
+      "George Washington",
+      "Thomas Jefferson",
+      "Andrew Jackson"
+    ],
+    "correctIndex": 2,
+    "difficulty": "EASY"
+  },
+  {
+    "id": "va-6",
+    "topic": "virginia",
+    "text": "Where did the British surrender in 1781, effectively ending the Revolutionary War?",
+    "options": [
+      "Valley Forge",
+      "Yorktown",
+      "Lexington",
+      "Saratoga"
+    ],
+    "correctIndex": 1,
+    "difficulty": "EASY"
+  },
+  {
+    "id": "va-7",
+    "topic": "virginia",
+    "text": "In which Virginia county is the Pentagon?",
+    "options": [
+      "Prince William",
+      "Loudoun",
+      "Arlington",
+      "Fairfax"
+    ],
+    "correctIndex": 2,
+    "difficulty": "EASY"
+  },
+  {
+    "id": "va-8",
+    "topic": "virginia",
+    "text": "What is Virginia's famous tourism slogan?",
+    "options": [
+      "Pure Virginia",
+      "Virginia Is a State of Mind",
+      "Virginia: Wild and Wonderful",
+      "Virginia is for Lovers"
+    ],
+    "correctIndex": 3,
+    "difficulty": "EASY"
+  },
+  {
+    "id": "va-9",
+    "topic": "virginia",
+    "text": "Which state broke away from Virginia during the Civil War?",
+    "options": [
+      "West Virginia",
+      "Maryland",
+      "Kentucky",
+      "Tennessee"
+    ],
+    "correctIndex": 0,
+    "difficulty": "EASY"
+  },
+  {
+    "id": "va-10",
+    "topic": "virginia",
+    "text": "Which large estuary forms much of Virginia's eastern shoreline?",
+    "options": [
+      "Albemarle Sound",
+      "Delaware Bay",
+      "Long Island Sound",
+      "Chesapeake Bay"
+    ],
+    "correctIndex": 3,
+    "difficulty": "EASY"
+  },
+  {
+    "id": "va-11",
+    "topic": "virginia",
+    "text": "How many U.S. presidents were born in Virginia, earning it the nickname \"Mother of Presidents\"?",
+    "options": [
+      "11",
+      "8",
+      "4",
+      "6"
+    ],
+    "correctIndex": 1,
+    "difficulty": "MEDIUM"
+  },
+  {
+    "id": "va-12",
+    "topic": "virginia",
+    "text": "Thomas Jefferson founded which university?",
+    "options": [
+      "College of William & Mary",
+      "Washington and Lee",
+      "Virginia Tech",
+      "University of Virginia"
+    ],
+    "correctIndex": 3,
+    "difficulty": "MEDIUM"
+  },
+  {
+    "id": "va-13",
+    "topic": "virginia",
+    "text": "What is Virginia's most populous city?",
+    "options": [
+      "Norfolk",
+      "Chesapeake",
+      "Richmond",
+      "Virginia Beach"
+    ],
+    "correctIndex": 3,
+    "difficulty": "MEDIUM"
+  },
+  {
+    "id": "va-14",
+    "topic": "virginia",
+    "text": "Where did Robert E. Lee surrender to Ulysses S. Grant in 1865?",
+    "options": [
+      "Fredericksburg",
+      "Petersburg",
+      "Appomattox Court House",
+      "Manassas"
+    ],
+    "correctIndex": 2,
+    "difficulty": "MEDIUM"
+  },
+  {
+    "id": "va-15",
+    "topic": "virginia",
+    "text": "Which city served as the capital of the Confederacy for most of the Civil War?",
+    "options": [
+      "Richmond",
+      "Atlanta",
+      "Charleston",
+      "Montgomery"
+    ],
+    "correctIndex": 0,
+    "difficulty": "MEDIUM"
+  },
+  {
+    "id": "va-16",
+    "topic": "virginia",
+    "text": "What is Virginia's state flower and state tree?",
+    "options": [
+      "Mountain laurel",
+      "American dogwood",
+      "Magnolia",
+      "Tulip poplar"
+    ],
+    "correctIndex": 1,
+    "difficulty": "MEDIUM"
+  },
+  {
+    "id": "va-17",
+    "topic": "virginia",
+    "text": "Which Virginia base is the world's largest naval station?",
+    "options": [
+      "Naval Base San Diego",
+      "Naval Station Great Lakes",
+      "Naval Station Norfolk",
+      "Naval Station Mayport"
+    ],
+    "correctIndex": 2,
+    "difficulty": "MEDIUM"
+  },
+  {
+    "id": "va-18",
+    "topic": "virginia",
+    "text": "What is the scenic road through Shenandoah National Park called?",
+    "options": [
+      "Skyline Drive",
+      "Trail Ridge Road",
+      "Going-to-the-Sun Road",
+      "Natchez Trace"
+    ],
+    "correctIndex": 0,
+    "difficulty": "MEDIUM"
+  },
+  {
+    "id": "va-19",
+    "topic": "virginia",
+    "text": "Virginia Tech is located in which town?",
+    "options": [
+      "Blacksburg",
+      "Lexington",
+      "Harrisonburg",
+      "Charlottesville"
+    ],
+    "correctIndex": 0,
+    "difficulty": "MEDIUM"
+  },
+  {
+    "id": "va-20",
+    "topic": "virginia",
+    "text": "The town of Smithfield, Virginia, is famous for what food?",
+    "options": [
+      "Crab cakes",
+      "Apple butter",
+      "Peanut butter",
+      "Ham"
+    ],
+    "correctIndex": 3,
+    "difficulty": "MEDIUM"
+  },
+  {
+    "id": "va-21",
+    "topic": "virginia",
+    "text": "In which city did Patrick Henry declare \"Give me liberty, or give me death!\"?",
+    "options": [
+      "Williamsburg",
+      "Norfolk",
+      "Richmond",
+      "Alexandria"
+    ],
+    "correctIndex": 2,
+    "difficulty": "MEDIUM"
+  },
+  {
+    "id": "va-22",
+    "topic": "virginia",
+    "text": "Virginia's House of Burgesses, first meeting in 1619, is known as what?",
+    "options": [
+      "The first U.S. Supreme Court",
+      "The first elected legislative assembly in the English American colonies",
+      "The first state university",
+      "The first Continental Congress"
+    ],
+    "correctIndex": 1,
+    "difficulty": "MEDIUM"
+  },
+  {
+    "id": "va-23",
+    "topic": "virginia",
+    "text": "Officially, Virginia is not a \"state\" in its name but a what?",
+    "options": [
+      "Republic",
+      "Commonwealth",
+      "Territory",
+      "Dominion"
+    ],
+    "correctIndex": 1,
+    "difficulty": "MEDIUM"
+  },
+  {
+    "id": "va-24",
+    "topic": "virginia",
+    "text": "Which Virginia-born president is called the \"Father of the Constitution\"?",
+    "options": [
+      "Thomas Jefferson",
+      "George Washington",
+      "James Monroe",
+      "James Madison"
+    ],
+    "correctIndex": 3,
+    "difficulty": "MEDIUM"
+  },
+  {
+    "id": "va-25",
+    "topic": "virginia",
+    "text": "The town of Chincoteague is famous for an annual swim of what animals?",
+    "options": [
+      "Cattle",
+      "Wild ponies",
+      "Dolphins",
+      "Horseshoe crabs"
+    ],
+    "correctIndex": 1,
+    "difficulty": "MEDIUM"
+  },
+  {
+    "id": "va-26",
+    "topic": "virginia",
+    "text": "Virginia's motto \"Sic semper tyrannis\" means what?",
+    "options": [
+      "God enriches",
+      "Liberty and union",
+      "To be, rather than to seem",
+      "Thus always to tyrants"
+    ],
+    "correctIndex": 3,
+    "difficulty": "HARD"
+  },
+  {
+    "id": "va-27",
+    "topic": "virginia",
+    "text": "What is the highest point in Virginia?",
+    "options": [
+      "Spruce Knob",
+      "Mount Mitchell",
+      "Mount Rogers",
+      "Old Rag Mountain"
+    ],
+    "correctIndex": 2,
+    "difficulty": "HARD"
+  },
+  {
+    "id": "va-28",
+    "topic": "virginia",
+    "text": "Arlington National Cemetery was established on the former estate of which man's family?",
+    "options": [
+      "George Washington",
+      "John Marshall",
+      "Robert E. Lee",
+      "Thomas Jefferson"
+    ],
+    "correctIndex": 2,
+    "difficulty": "HARD"
+  },
+  {
+    "id": "va-29",
+    "topic": "virginia",
+    "text": "Pocahontas was the daughter of which Native American leader?",
+    "options": [
+      "Powhatan",
+      "Tecumseh",
+      "Opechancanough",
+      "Massasoit"
+    ],
+    "correctIndex": 0,
+    "difficulty": "HARD"
+  },
+  {
+    "id": "va-30",
+    "topic": "virginia",
+    "text": "Luray Caverns is known for which unusual feature?",
+    "options": [
+      "Glowing blue worms",
+      "The Great Stalacpipe Organ",
+      "An underground waterfall",
+      "A subterranean lake with ferries"
+    ],
+    "correctIndex": 1,
+    "difficulty": "HARD"
+  },
+  {
+    "id": "va-31",
+    "topic": "virginia",
+    "text": "Which president once owned Virginia's Natural Bridge rock formation?",
+    "options": [
+      "Thomas Jefferson",
+      "James Madison",
+      "George Washington",
+      "John Tyler"
+    ],
+    "correctIndex": 0,
+    "difficulty": "HARD"
+  }
+]
