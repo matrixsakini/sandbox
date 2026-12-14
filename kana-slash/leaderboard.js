@@ -1,5 +1,6 @@
 /*
- * Kana Slash leaderboards — per-mode high-score tables in localStorage.
+ * Kanji Slash leaderboards — per-board high-score tables in localStorage.
+ * Boards: sprint / survival (kana, the original keys) and kanji-sprint / kanji-survival.
  * No backend: each browser keeps its own boards. Mirrors the trivia service's
  * semantics — best score per player, sorted descending, capped at the top N.
  */
@@ -10,7 +11,7 @@ window.Leaderboard = (() => {
   const NAME_KEY = 'kanaslash-lastname';
   const LIMIT = 10;
   const MAX_NAME = 24;
-  const MODES = ['sprint', 'survival'];
+  const MODES = ['sprint', 'survival', 'kanji-sprint', 'kanji-survival'];
 
   function load() {
     try {
@@ -27,7 +28,7 @@ window.Leaderboard = (() => {
       }
       return out;
     } catch (e) {
-      return { sprint: [], survival: [] };
+      return Object.fromEntries(MODES.map((m) => [m, []]));
     }
   }
 

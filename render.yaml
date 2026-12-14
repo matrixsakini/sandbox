@@ -20,7 +20,7 @@ services:
     staticPublishPath: word-nook
     buildCommand: ""
 
-  # Kana Slash — static katakana listening/slashing game, no build step needed.
+  # Kanji Slash (kanji + kana modes) — static listening/slashing game, no build step needed.
   - type: web
     runtime: static
     name: kana-slash

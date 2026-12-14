@@ -1,6 +1,7 @@
 /*
- * Kana Slash i18n — string tables and language switching (EN/TR).
- * The katakana, romaji and the Japanese cheers (すごい！…) are deliberately
+ * Kanji Slash i18n — string tables and language switching (EN/TR).
+ * Strings ending in _kanji override their base key in kanji mode (see tm()).
+ * The kanji, katakana, romaji and the Japanese cheers (すごい！…) are deliberately
  * untranslated; word meanings live in words.js, keyed by language code.
  */
 window.I18N = (() => {
@@ -13,6 +14,16 @@ window.I18N = (() => {
       tagline: 'Listen. Then slice the sound.',
       instructions: 'You will hear a katakana word.<br>Slice its kana orbs <b>in order</b> — dodge the look-alikes.<br>Unbroken combos light the lanterns.',
       startBtn: 'Begin ✦',
+      instructions_kanji: 'You will hear an N5/N4 word.<br>Slice its kanji orbs <b>in order</b> — dodge the look-alikes (休/体, 人/入, 間/問…).<br>Unbroken combos light the lanterns.',
+      scriptKanji: 'Kanji',
+      scriptKana: 'Kana',
+      levelsNeedOne: 'pick at least one level',
+      mixupsTitle: 'Mix-ups to review',
+      rankSenseiTitle_kanji: 'Kanji Sensei',
+      rankSenseiFlavor_kanji: 'Every lantern burns. Not one look-alike fooled you.',
+      rankNinjaTitle_kanji: 'Kanji Ninja',
+      rankNinjaFlavor_kanji: 'Swift and sure — 休 and 体 are no longer twins to you.',
+      rankLighterFlavor_kanji: 'A few lanterns glow. 間 and 問 are tricky — you will get them.',
       hint: 'mouse or touch · space / 🔊 replays the word',
       scoreLabel: 'score',
       comboLabel: 'combo',
@@ -62,6 +73,16 @@ window.I18N = (() => {
       tagline: 'Dinle. Sonra sesi kes.',
       instructions: 'Katakana bir kelime duyacaksın.<br>Hece kürelerini <b>sırayla</b> kes — benzerlerinden kaçın.<br>Kesintisiz kombolar fenerleri yakar.',
       startBtn: 'Başla ✦',
+      instructions_kanji: 'N5/N4 seviyesinde bir kelime duyacaksın.<br>Kanji kürelerini <b>sırayla</b> kes — benzerlerinden kaçın (休/体, 人/入, 間/問…).<br>Kesintisiz kombolar fenerleri yakar.',
+      scriptKanji: 'Kanji',
+      scriptKana: 'Kana',
+      levelsNeedOne: 'en az bir seviye seç',
+      mixupsTitle: 'Karıştırdıkların',
+      rankSenseiTitle_kanji: 'Kanji Sensei',
+      rankSenseiFlavor_kanji: 'Bütün fenerler yanıyor. Hiçbir benzer seni kandıramadı.',
+      rankNinjaTitle_kanji: 'Kanji Ninjası',
+      rankNinjaFlavor_kanji: 'Hızlı ve emin — 休 ile 体 artık senin için ikiz değil.',
+      rankLighterFlavor_kanji: 'Birkaç fener parlıyor. 間 ile 問 zordur — öğreneceksin.',
       hint: 'fare veya dokunmatik · boşluk / 🔊 kelimeyi tekrarlar',
       scoreLabel: 'skor',
       comboLabel: 'kombo',
@@ -110,7 +131,7 @@ window.I18N = (() => {
   };
 
   // Keys whose values contain markup and are applied via innerHTML.
-  const HTML_KEYS = new Set(['instructions']);
+  const HTML_KEYS = new Set(['instructions', 'instructions_kanji']);
 
   let lang = null;
   try { lang = localStorage.getItem(STORAGE_KEY); } catch (e) { /* storage unavailable */ }
@@ -122,6 +143,15 @@ window.I18N = (() => {
 
   function t(key) {
     return dicts[lang][key] || dicts.en[key] || key;
+  }
+
+  // Mode-aware lookup: in kanji mode prefer `key_kanji` when it exists.
+  function tm(key, script) {
+    if (script === 'kanji') {
+      const k = key + '_kanji';
+      if (dicts[lang][k] || dicts.en[k]) return t(k);
+    }
+    return t(key);
   }
 
   function apply() {
@@ -157,5 +187,5 @@ window.I18N = (() => {
     apply();
   });
 
-  return { t, set, onChange: (fn) => listeners.push(fn), get lang() { return lang; } };
+  return { t, tm, set, html: (key) => HTML_KEYS.has(key), onChange: (fn) => listeners.push(fn), get lang() { return lang; } };
 })();

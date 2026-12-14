@@ -1,11 +1,11 @@
 /*
  * Kana Slash vocabulary — everyday katakana loanwords.
  *
- * Each entry: id (ASCII slug, also the audio clip name audio/{id}.mp3),
- * kana (what the player must cut, in order), romaji (shown after the word is
- * completed) and the meaning per UI language. Difficulty tiers are derived
+ * Each entry: id (ASCII slug),
+ * kana (what the player must cut, in order), romaji (always
+ * shown under the slots) and the meaning per UI language. Difficulty tiers are derived
  * from the number of cuttable tokens (see kana.js), so adding a word is just
- * adding a line here — then re-run tools/generate_audio.py for its clip.
+ * adding a line here.
  */
 window.KanaWords = [
   // short (≤2 tokens)

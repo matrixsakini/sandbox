@@ -118,5 +118,37 @@ window.Kana = (() => {
     return out;
   }
 
-  return { tokenize, romaji, decoys, shuffle };
+  // Romaji for a whole kana string (hiragana or katakana): ッ doubles the next
+  // consonant, ー and おう/おお/うう/ああ/ええ become macrons (tōkyō, kōhī), ん before a
+  // vowel or y gets an apostrophe. `next` is the kana that follows (so the
+  // reading がっ before こう gives "gak").
+  const MACRON = { a: 'ā', i: 'ī', u: 'ū', e: 'ē', o: 'ō' };
+  function toKatakana(str) {
+    return [...str].map((c) => (c >= 'ぁ' && c <= 'ゖ' ? String.fromCharCode(c.charCodeAt(0) + 0x60) : c)).join('');
+  }
+  function fromKana(str, next = '') {
+    const toks = tokenize(toKatakana(str));
+    const nextRo = next ? romaji(tokenize(toKatakana(next))[0] || '') : '';
+    let out = '';
+    toks.forEach((t, i) => {
+      if (t === 'ッ') {
+        const after = i + 1 < toks.length ? romaji(toks[i + 1]) : nextRo;
+        out += after.startsWith('ch') ? 't' : (after[0] || '');
+        return;
+      }
+      const last = out.slice(-1);
+      if (t === 'ー') { if (MACRON[last]) out = out.slice(0, -1) + MACRON[last]; return; }
+      const ro = romaji(t);
+      // Long vowels written with kana: おう/おお → ō, うう → ū, ああ → ā, ええ → ē.
+      if (ro.length === 1 && MACRON[last] && (ro === last || (last === 'o' && ro === 'u')) && last !== 'i') {
+        out = out.slice(0, -1) + MACRON[last];
+        return;
+      }
+      if (last === 'n' && toks[i - 1] === 'ン' && /^[aiueoy]/.test(ro)) out += "'";
+      out += ro;
+    });
+    return out;
+  }
+
+  return { tokenize, romaji, decoys, shuffle, fromKana };
 })();
