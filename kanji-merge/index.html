@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Kanji Merge — 漢字マージ</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>休</text></svg>">
+</head>
+<body>
+  <canvas id="game"></canvas>
+
+  <div id="hud" class="hidden">
+    <div id="hud-row">
+      <div class="hud-box"><span class="hud-label" data-i18n="scoreLabel">score</span><span id="score">0</span></div>
+      <div class="hud-box" id="chapter-box"><span class="hud-label" data-i18n="chapterLabel">chapter</span><span id="chapter">木</span><span id="chapter-dots"></span></div>
+      <div class="hud-box"><span class="hud-label" data-i18n="chainLabel">chain</span><span id="chain">—</span></div>
+    </div>
+  </div>
+
+  <div id="banner" class="hidden"><div id="banner-text"></div><div id="banner-sub"></div></div>
+  <div id="toast" class="hidden"></div>
+  <div id="tip" class="hidden"></div>
+
+  <div id="menu" class="overlay">
+    <div class="panel">
+      <div class="crown">人 ＋ 木 ＝ 休</div>
+      <h1>Kanji Merge</h1>
+      <p class="jp-title">漢字マージ</p>
+      <p class="tagline" data-i18n="tagline">Build kanji from their parts.</p>
+      <p class="instructions" data-i18n="instructions"></p>
+      <div class="btn-col">
+        <button id="classic-btn" data-i18n="classicBtn">Classic</button>
+        <button id="zen-btn" class="secondary" data-i18n="zenBtn">Zen</button>
+        <button id="book-btn" class="secondary" data-i18n="bookBtn">字典</button>
+      </div>
+      <p class="hint" data-i18n="hint"></p>
+      <div class="lang-switch">
+        <button data-lang="en">EN</button>
+        <button data-lang="tr">TR</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="discover" class="overlay hidden">
+    <div class="panel card">
+      <div id="disc-label" class="disc-label"></div>
+      <div id="disc-glyph" class="disc-glyph"></div>
+      <div id="disc-recipe" class="disc-recipe"></div>
+      <div id="disc-meaning" class="disc-meaning"></div>
+      <div id="disc-readings" class="disc-readings"></div>
+      <div id="disc-story" class="disc-story"></div>
+      <div id="disc-word" class="disc-word"></div>
+      <div id="disc-tag" class="disc-tag"></div>
+      <button id="disc-ok" data-i18n="okBtn">Got it ✦</button>
+    </div>
+  </div>
+
+  <div id="book" class="overlay hidden">
+    <div class="panel wide">
+      <h2 data-i18n="bookTitle">字典</h2>
+      <p id="book-count" class="tagline"></p>
+      <div id="book-grid"></div>
+      <div id="book-detail" class="hidden"></div>
+      <button id="book-close" data-i18n="closeBtn">Close</button>
+    </div>
+  </div>
+
+  <div id="end" class="overlay hidden">
+    <div class="panel">
+      <div class="crown">✦</div>
+      <h2 id="rank-title"></h2>
+      <p id="rank-flavor" class="tagline"></p>
+      <div id="stats">
+        <div class="stat"><span class="stat-num" id="stat-score">0</span><span class="stat-label" data-i18n="statScore">score</span></div>
+        <div class="stat"><span class="stat-num" id="stat-found">0</span><span class="stat-label" data-i18n="statFound">new</span></div>
+        <div class="stat"><span class="stat-num" id="stat-chain">0</span><span class="stat-label" data-i18n="statChain">best chain</span></div>
+        <div class="stat"><span class="stat-num" id="stat-orders">0</span><span class="stat-label" data-i18n="statOrders">orders</span></div>
+      </div>
+      <div id="review" class="hidden">
+        <h3 data-i18n="reviewTitle">worth another look</h3>
+        <div id="review-list"></div>
+      </div>
+      <div id="board">
+        <h3 data-i18n="leaderboardTitle">Top scribes</h3>
+        <div id="hs-entry" class="hidden">
+          <p data-i18n="hsPrompt">A place on the board! Your name:</p>
+          <div id="hs-row">
+            <input id="hs-name" type="text" maxlength="24" data-i18n-placeholder="hsPlaceholder" placeholder="your name" />
+            <button id="hs-save" data-i18n="hsSave">Save</button>
+          </div>
+        </div>
+        <table id="leaderboard">
+          <thead><tr>
+            <th data-i18n="colRank">#</th>
+            <th data-i18n="colPlayer">Scribe</th>
+            <th data-i18n="colScore">Score</th>
+          </tr></thead>
+          <tbody id="leaderboard-body"></tbody>
+        </table>
+      </div>
+      <div class="btn-row">
+        <button id="retry-btn" data-i18n="retryBtn">Play again</button>
+        <button id="menu-btn" class="secondary" data-i18n="menuBtn">Menu</button>
+      </div>
+    </div>
+  </div>
+
+  <button id="mute-btn" title="sound effects">♪</button>
+
+  <script src="i18n.js"></script>
+  <script src="data.js"></script>
+  <script src="speech.js"></script>
+  <script src="leaderboard.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
