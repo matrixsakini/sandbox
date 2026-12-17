@@ -9,6 +9,7 @@ Independent components share this repo — changes to one never require touching
 - **`src/` + `pom.xml`** — the Trivia Service: a reactive Spring Boot quiz backend (the main project, detailed below)
 - **`moon-merge/`** — standalone browser merge-puzzle game (vanilla JS, no build step; has its own CLAUDE.md)
 - **`moon-slash/`** — standalone browser slashing game (vanilla JS, no build step; has its own CLAUDE.md)
+- **`kanji-merge/`** — Kanji Merge: standalone N5/N4 kanji-building merge puzzle (人 + 木 = 休), with orders, combos and words (vanilla JS, no build step; has its own CLAUDE.md)
 - **`kana-slash/`** — Kanji Slash: standalone N5/N4 kanji (and katakana) listening + slashing game, sibling of moon-slash (vanilla JS, no build step; has its own CLAUDE.md)
 
 `render.yaml` deploys these to Render (backend as a Docker web service, games as static sites).

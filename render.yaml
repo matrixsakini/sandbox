@@ -26,3 +26,10 @@ services:
     name: kana-slash
     staticPublishPath: kana-slash
     buildCommand: ""
+
+  # Kanji Merge — static N5/N4 kanji-building merge puzzle, no build step needed.
+  - type: web
+    runtime: static
+    name: kanji-merge
+    staticPublishPath: kanji-merge
+    buildCommand: ""
